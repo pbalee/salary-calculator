@@ -1,30 +1,186 @@
-# Bérkalkulátor 2026–2027 – Android
+# BÉR//KALK – Bérkalkulátor folyamatos, 12 órás műszakrendhez
 
-Folyamatos 12 órás műszakrendhez: a 2026-os és 2027-es beosztásból és a besorolási bérből kiszámolja a várható havi utalást.
-Teljesen offline működik, az adatok a telefonon maradnak.
+Előre megmutatja, mennyi lesz a havi utalásod: az éves beosztásból, a besorolási béredből és a beírt
+szabadságokból, túlórákból kiszámolja a bérlap szerinti tételeket és a várható nettó összeget.
+Működik **Androidon**, **Windowson** és **Arch Linuxon**, internet nélkül.
 
-## Letöltés (mindig a legfrissebb)
+> A számítás valódi bérlapokon lett ellenőrizve, és forintra egyezik velük. Ettől még becslés:
+> a hivatalos összeg mindig a bérlapon szereplő.
 
-| Platform | Fájl | Használat |
-|---|---|---|
-| Android | [Berkalkulator-2027.apk](https://github.com/pbalee/salary-calculator/releases/latest/download/Berkalkulator-2027.apk) | Telefonon megnyitni, telepíteni |
-| Windows | [Berkalkulator-Windows-Portable.exe](https://github.com/pbalee/salary-calculator/releases/latest/download/Berkalkulator-Windows-Portable.exe) | Telepítés nélkül, csak elindítani |
-| Arch Linux | [Berkalkulator-Linux.pacman](https://github.com/pbalee/salary-calculator/releases/latest/download/Berkalkulator-Linux.pacman) | `sudo pacman -U Berkalkulator-Linux.pacman`, majd `berkalkulator` |
-| Linux (bármely) | [Berkalkulator-Linux.AppImage](https://github.com/pbalee/salary-calculator/releases/latest/download/Berkalkulator-Linux.AppImage) | `chmod +x`, indítás (Archon kell a `fuse2`) |
+---
 
-Az asztali változat forrása a `desktop/` mappában van (Electron); a felület ugyanaz az `index.html`, mint az Androidé.
+## Letöltés
 
-## APK készítése GitHubon (nem kell hozzá Android Studio)
+Mindig a legfrissebb verzió:
 
-1. Hozz létre egy új repót a GitHubon, és töltsd fel ennek a mappának a tartalmát
-   (a rejtett `.github` mappával együtt).
-2. A repóban az **Actions** fülön elindul az „APK build” (vagy indítsd el: *Run workflow*). Kb. 3–5 perc.
-3. A kész futásnál alul, az **Artifacts** részben töltsd le a `Berkalkulator-2027-apk` csomagot – benne az APK.
-4. Telefonon nyisd meg, engedélyezd az „ismeretlen forrásból” telepítést.
+| Platform | Fájl |
+|---|---|
+| Android | [Berkalkulator-2027.apk](https://github.com/pbalee/salary-calculator/releases/latest/download/Berkalkulator-2027.apk) |
+| Windows (telepítés nélkül) | [Berkalkulator-Windows-Portable.exe](https://github.com/pbalee/salary-calculator/releases/latest/download/Berkalkulator-Windows-Portable.exe) |
+| Arch Linux | [Berkalkulator-Linux.pacman](https://github.com/pbalee/salary-calculator/releases/latest/download/Berkalkulator-Linux.pacman) |
+| Linux, telepítés nélkül | [Berkalkulator-Linux.AppImage](https://github.com/pbalee/salary-calculator/releases/latest/download/Berkalkulator-Linux.AppImage) |
 
-## Helyben, Android Studióval
-Nyisd meg a mappát, majd *Build → Build APK(s)*.
+Az összes verzió: [Releases](https://github.com/pbalee/salary-calculator/releases)
 
-## Frissítés
-A felület egyetlen fájl: `app/src/main/assets/index.html`. Ha cseréled és feltöltöd, a GitHub újra lefordítja.
-Új verziónál emeld a `versionCode` értékét az `app/build.gradle`-ben, hogy a telefon frissítésként telepítse.
+## Telepítés
+
+### Android
+1. Töltsd le az APK-t a telefonra, és nyisd meg.
+2. Engedélyezd az „ismeretlen forrásból” való telepítést, ha a telefon kéri.
+
+### Windows
+Töltsd le az `.exe`-t, és indítsd el. Nem kell telepíteni, és rendszergazdai jog sem kell hozzá.
+Ha a Windows figyelmeztet, hogy ismeretlen a kiadó: **További információ → Futtatás mindenképp**.
+
+### Arch Linux
+```bash
+cd ~/Letöltések 2>/dev/null || cd ~/Downloads
+rm -f Berkalkulator-Linux.pacman
+curl -LO https://github.com/pbalee/salary-calculator/releases/latest/download/Berkalkulator-Linux.pacman
+sudo pacman -U Berkalkulator-Linux.pacman
+```
+Indítás a menüből (**Iroda → Berkalkulator**), vagy terminálból: `berkalkulator`.
+Eltávolítás: `sudo pacman -R berkalkulator`
+
+AppImage-ként, telepítés nélkül: `chmod +x Berkalkulator-Linux.AppImage`, majd indítás. Archon ehhez kell a `fuse2` csomag.
+
+---
+
+## Első lépések
+
+A **Beállítás** fülön:
+
+1. **Név** – nem kötelező.
+2. **Műszak** – A, B, C vagy D.
+3. **Besorolási bér** – a bérlapon: „Besorolási bér/Havi”.
+4. **Távolléti díj óradíja** – a bérlapon: a fizetett szabadság összege osztva az óráival. Ettől függ a szabadság és a betegszabadság díja.
+5. **Gyermekek száma** – ebből számolja a családi kedvezményt. Ha megosztod a házastárssal, vagy a bérlapodon más összeg szerepel, az egyéni összeget írd be.
+6. **Szabadság** – az éves keret órában. A bérlapon: „Évi szabadság … nap / … óra”.
+
+Ennyi elég: a **Hónap** fülön már látod a beosztást és a várható utalást.
+
+## Használat
+
+### Naptár
+A naptárban a beosztásod látszik. Ha valami másképp alakult, **koppints a napra**:
+
+| Kód | Jelentés |
+|---|---|
+| **N** | nappalos műszak, 06:00–18:00 |
+| **É** | éjszakás műszak, 18:00–06:00 |
+| **O** | pihenőnap |
+| **SZ** | fizetett szabadság |
+| **B** | betegszabadság |
+| **TN / TÉ** | túlóra pihenőnapon, nappal vagy éjjel |
+
+- **Ha nem 12 órát dolgoztál:** írd be a ledolgozott időt, például `10` vagy `10:30` (ezt korábbi távozásnak veszi), vagy pontos időszakkal `06:42-18:00`. Időszaknál a délutáni és éjszakai pótlékot is pontosan bontja.
+- **Túlóra a műszak előtt vagy után:** órában a „Túlóra a műszak előtt/után” mezőbe.
+- **Műszakcsere:** az egyik napot állítsd **O**-ra, a másikat **N**-re vagy **É**-re.
+
+A sárga pötty jelzi a módosított napokat, a narancs dátum az ünnepnapot.
+
+### Összegek
+Az összegek a naptár alatt vannak, és **alapból el vannak rejtve** („••• •••”), hogy a munkahelyen ne lássa más.
+A **Mutasd** gombbal jelennek meg. Kilépéskor vagy a telefon lezárásakor az app újra elrejti őket.
+
+A **Részletek** a bérlap tételeit mutatja: alapbér, pótlékok, jutalmak, járulékok, SZJA.
+Az **Ehavi egyedi adatok** résznél egy hónapra felülírhatod a távolléti díjat, a besorolási bért (például béremelés előtt), a kereten felüli túlóra óráit, és megadhatsz egyéb bruttót vagy levonást.
+
+### Szabadság
+Ha megadtad az éves keretet, a naptár felett látszik, mennyi szabadság vehető még ki, órában és napban.
+Egy 12 órás szabadnap **1,5 napnak** számít (8 óra = 1 nap).
+
+### Évek
+Felül a **‹ 2027 ›** nyilakkal válthatsz évet (2020–2060). A beosztást minden évre a 2027-es hivatalos
+beosztás 28 napos ciklusából számolja, az ünnepnapokat (húsvét és pünkösd is) magától tudja.
+Az **Év** fül az egész év utalásait mutatja.
+
+### Több személy, adatfájl
+A **Beállítás → Személyek és adatfájl** résznél:
+
+- **+ Új személy:** több ember adatai is vezethetők egy appban. A névre koppintva váltasz közöttük.
+- **Mentés fájlba:** az összes személyt egy `.json` fájlba menti.
+- **Megnyitás fájlból:** betölt egy ilyen fájlt. Utána kiválaszthatod, kiket veszel át.
+
+A fájl telefonról gépre és gépről telefonra is átvihető.
+
+### Témák
+A **Beállítás → Megjelenés** résznél: Cyberpunk, Iroda, Windows 11, Windows 95, Terminál, Pasztell.
+
+---
+
+## Adatok és mentés
+
+Minden változtatást **azonnal, magától elment** az adott eszközön. Az eszközök nem szinkronizálnak egymással:
+a másik eszközre a **Mentés fájlba** / **Megnyitás fájlból** gombbal viheted át az adatokat.
+
+| Platform | Hol vannak az adatok |
+|---|---|
+| Android | az app saját tárhelyén (az app törlésével elvesznek) |
+| Windows | `%APPDATA%\Berkalkulator` |
+| Arch Linux | `~/.config/Berkalkulator` |
+
+### Frissítés
+- **Windows:** töltsd le újra az `.exe`-t, és cseréld le vele a régit. Az adatok megmaradnak.
+- **Arch Linux:** a fenti `curl` és `sudo pacman -U` parancsokkal. Az adatok megmaradnak.
+- **Android:** az új verzió telepítése előtt most még törölni kell a régit, és ezzel a telefonon tárolt adatok is törlődnek. Ezért előtte:
+  1. **Mentés fájlba** a régi appban,
+  2. a régi app törlése, az új telepítése,
+  3. **Megnyitás fájlból** az új appban.
+
+---
+
+## Hogyan számol?
+
+Valódi bérlapokból visszafejtve:
+
+- **Havibéres alapbér** = besorolási bér × ledolgozott óra / a hónap ledolgozandó órái
+- **Műszakpótlékok:** a (besorolási bér / 174) pótlék-órabérből, a havi pótlékos órákra:
+  - délutáni (14–22 óra): 26%
+  - éjszakai (22–06 óra): 49%
+  - folytonos: 12%
+- **Túlóra pihenőnapon:** alapbér + 100% pótlék. **Túlóra a műszak előtt vagy után:** alapbér + 50%.
+- **Ünnepnapi munka:** 100% pótlék az ünnepnapra eső órákra.
+- **Fizetett szabadság:** óra × távolléti díj. **Betegszabadság:** a távolléti díj 70%-a.
+- **Önkéntes nyugdíjpénztár:** a munkáltatói rész (alapból a bér 5%-a) bekerül a bruttóba, nettó része levonásként a pénztárba megy.
+- **Levonások:** TB-járulék 18,5%, SZJA 15%.
+  - Az SZJA a családi kedvezménnyel csökkentett alapból számolódik.
+  - A családi kedvezmény gyermekenként: 1 gyerek 133 330 Ft, 2 gyerek 266 660 Ft, 3 vagy több gyerek 440 000 Ft adóalap-csökkentés.
+- **Év közbeni kifizetések** (a beállításokban átírható naptár szerint):
+  - negyedéves teljesítménybér: a bér 12%-a;
+  - kereten felüli túlóra: negyedévente;
+  - szabadságpénz: a 12 havi alapbér 3,25%-a;
+  - hiányzásmentes jutalom.
+
+**Nem számolja:** táppénz (a 16. naptól), SZÉP-kártya (nem része az utalásnak), egyéb prémiumok
+(ezeket az „Egyéb bruttó” mezőbe írhatod).
+
+A kereten felüli túlóra óradíja (az alapbér + 50%) csak becslés. A pontos szabályt egy negyedév végi bérlappal lehet ellenőrizni.
+
+---
+
+## Fejlesztőknek
+
+```
+app/src/main/assets/index.html   ← a teljes felület és számítás (egyetlen fájl, minden platform ezt használja)
+app/…                            ← Android (WebView) – Java, Gradle
+desktop/                         ← Windows / Linux (Electron, electron-builder)
+.github/workflows/build.yml      ← minden push után lefordítja mindhárom platformot, és kiadást készít
+```
+
+Helyi fordítás:
+
+```bash
+# Android
+gradle assembleRelease
+
+# Asztali (Windows / Linux)
+cd desktop
+mkdir -p web && cp ../app/src/main/assets/index.html web/
+npm install
+npm start        # kipróbálás
+npm run dist     # csomag a dist/ mappába
+```
+
+A felület módosításához elég az `app/src/main/assets/index.html` fájlt szerkeszteni. Push után a GitHub
+Actions mindhárom platformra új kiadást készít.
