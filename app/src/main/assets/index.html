@@ -6,7 +6,7 @@
 <title>Bérkalkulátor</title>
 <meta name="claude:search" content="Bérkalkulátor folyamatos, 12 órás műszakrendhez: a 2026-os és 2027-es éves beosztásból és a besorolási bérből havonta kiszámolja a várható nettó utalást. Napra koppintva beírható szabadság, betegség, túlóra vagy rövidebb munkaidő, és a bérlap szerinti tételek is látszanak. Telefonos alkalmazás havi naptárral, éves összesítővel és választható témákkal: neon cyberpunk, irodai, Windows 11, Windows 95, zöld terminál és pasztell.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Orbitron:wght@600;800;900&family=Open+Sans:wght@400;600;700&family=Nunito:wght@400;600;800&family=VT323&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Orbitron:wght@600;800;900&family=Open+Sans:wght@400;600;700&family=Nunito:wght@400;600;800&family=VT323&family=Cantarell:wght@400;700&family=Noto+Sans:wght@400;600;700&family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@400;700;800&display=swap" rel="stylesheet">
 <script>try{var k=JSON.parse(localStorage.getItem('berkalk2027:v1')||'{}');var sk=k.skin||(k.set&&k.set.skin);if(sk)document.documentElement.dataset.skin=sk}catch(e){}</script>
 <style>
 :root{color-scheme:dark;--fs:16px;--bg:#07040f;--bgi:radial-gradient(120% 60% at 100% 0,#2b0a4a 0,transparent 60%),radial-gradient(90% 50% at 0 100%,#062a3a 0,transparent 60%);--panel:#120a24;--line:#2a1a4d;--ink:#ece6ff;--dim:#8a7fb0;--c1:#00f0ff;--c2:#ff2bd6;--c3:#f5ff3b;--or:#ff8a2b;--gr:#5cff8a;--hd:'Orbitron',sans-serif;--bd:'Chakra Petch',system-ui,sans-serif;--g:1;--rad:0px;--scan:1;--fbg:#0b0618;--on1:#05030b;--tt:uppercase;--cut:polygon(0 0,calc(100% - 22px) 0,100% 22px,100% 100%,22px 100%,0 calc(100% - 22px));--cut2:polygon(0 0,80% 0,100% 20%,100% 100%,20% 100%,0 80%);--hero:linear-gradient(135deg,color-mix(in srgb,var(--c1) 12%,transparent),color-mix(in srgb,var(--c2) 10%,transparent));--herobd:color-mix(in srgb,var(--c1) 45%,transparent);--bev:none;--sunk:none;--tab:rgba(7,4,15,.94);--hw:900}
@@ -15,6 +15,15 @@
 :root[data-skin=w95]{color-scheme:light;--bg:#008080;--bgi:none;--panel:#c0c0c0;--line:#808080;--ink:#000;--dim:#3a3a3a;--c1:#000080;--c2:#800080;--c3:#005f00;--or:#a03c00;--gr:#005f5f;--hd:Tahoma,'MS Sans Serif',Arial,sans-serif;--bd:Tahoma,'MS Sans Serif',Arial,sans-serif;--g:0;--rad:0px;--scan:0;--fbg:#fff;--on1:#000;--tt:none;--cut:none;--cut2:none;--hero:#c0c0c0;--herobd:transparent;--bev:inset -1px -1px #0a0a0a,inset 1px 1px #fff,inset -2px -2px #808080,inset 2px 2px #dfdfdf;--sunk:inset -1px -1px #fff,inset 1px 1px #808080,inset -2px -2px #dfdfdf,inset 2px 2px #0a0a0a;--tab:#c0c0c0;--hw:700}
 :root[data-skin=term]{color-scheme:dark;--fs:20px;--bg:#010a03;--bgi:radial-gradient(80% 60% at 50% 30%,#06260f 0,transparent 75%);--panel:#03140a;--line:#0f4d24;--ink:#3dff6e;--dim:#22a34a;--c1:#3dff6e;--c2:#ffb000;--c3:#d4ffde;--or:#ff7a3d;--gr:#7dffd0;--hd:'VT323',monospace;--bd:'VT323',monospace;--g:1;--rad:0px;--scan:1;--fbg:#010a03;--on1:#010a03;--tt:uppercase;--cut:none;--cut2:none;--hero:#03140a;--herobd:#3dff6e;--tab:rgba(1,10,3,.95);--hw:400}
 :root[data-skin=pastel]{color-scheme:light;--bg:#fdf6f0;--bgi:radial-gradient(70% 40% at 100% 0,#ffe0ec 0,transparent 70%),radial-gradient(70% 40% at 0 100%,#dff1ff 0,transparent 70%);--panel:#fff;--line:#efdde6;--ink:#3b2f4a;--dim:#7f6f8c;--c1:#2f86ad;--c2:#b8478e;--c3:#2f7d5c;--or:#c46a17;--gr:#3b8a4f;--hd:'Nunito',system-ui,sans-serif;--bd:'Nunito',system-ui,sans-serif;--g:0;--rad:16px;--scan:0;--fbg:#fffafc;--on1:#fff;--tt:none;--cut:none;--cut2:none;--hero:linear-gradient(135deg,#ffe6f1,#e3f3ff);--herobd:#efdde6;--tab:rgba(255,255,255,.95);--hw:800}
+:root[data-skin=adwaita]{color-scheme:light;--bg:#fafafa;--bgi:linear-gradient(#ebebeb 0 64px,transparent 64px);--panel:#fff;--line:#dcdcdc;--ink:#2e3436;--dim:#6a6f70;--c1:#3584e4;--c2:#9141ac;--c3:#26a269;--or:#e66100;--gr:#2190a4;--hd:'Cantarell','Noto Sans',system-ui,sans-serif;--bd:'Cantarell','Noto Sans',system-ui,sans-serif;--g:0;--rad:12px;--scan:0;--fbg:#fff;--on1:#fff;--tt:none;--cut:none;--cut2:none;--hero:#fff;--herobd:#dcdcdc;--tab:rgba(250,250,250,.96);--hw:700}
+:root[data-skin=adwdark]{color-scheme:dark;--bg:#242424;--bgi:linear-gradient(#303030 0 64px,transparent 64px);--panel:#303030;--line:#454545;--ink:#fff;--dim:#a8a8a8;--c1:#78aeed;--c2:#dc8add;--c3:#8ff0a4;--or:#ffa348;--gr:#5bc8af;--hd:'Cantarell','Noto Sans',system-ui,sans-serif;--bd:'Cantarell','Noto Sans',system-ui,sans-serif;--g:0;--rad:12px;--scan:0;--fbg:#1e1e1e;--on1:#0b1a2e;--tt:none;--cut:none;--cut2:none;--hero:#303030;--herobd:#454545;--tab:rgba(36,36,36,.96);--hw:700}
+:root[data-skin=breeze]{color-scheme:dark;--bg:#1b1e20;--bgi:none;--panel:#2a2e32;--line:#4d4d4d;--ink:#fcfcfc;--dim:#a1a9b1;--c1:#3daee9;--c2:#b07fd0;--c3:#27ae60;--or:#f67400;--gr:#1abc9c;--hd:'Noto Sans',system-ui,sans-serif;--bd:'Noto Sans',system-ui,sans-serif;--g:0;--rad:4px;--scan:0;--fbg:#1b1e20;--on1:#fcfcfc;--tt:none;--cut:none;--cut2:none;--hero:#2a2e32;--herobd:#3daee9;--tab:rgba(32,35,38,.97);--hw:700}
+:root[data-skin=mocha]{color-scheme:dark;--bg:#1e1e2e;--bgi:radial-gradient(80% 45% at 100% 0,#302d41 0,transparent 70%);--panel:#181825;--line:#45475a;--ink:#cdd6f4;--dim:#a6adc8;--c1:#89b4fa;--c2:#cba6f7;--c3:#a6e3a1;--or:#fab387;--gr:#94e2d5;--hd:'Inter',system-ui,sans-serif;--bd:'Inter',system-ui,sans-serif;--g:0;--rad:10px;--scan:0;--fbg:#11111b;--on1:#1e1e2e;--tt:none;--cut:none;--cut2:none;--hero:linear-gradient(135deg,#313244,#181825);--herobd:#45475a;--tab:rgba(17,17,27,.96);--hw:800}
+:root[data-skin=latte]{color-scheme:light;--bg:#eff1f5;--bgi:radial-gradient(80% 45% at 100% 0,#e4dcf7 0,transparent 70%);--panel:#e6e9ef;--line:#ccd0da;--ink:#4c4f69;--dim:#6c6f85;--c1:#1e66f5;--c2:#8839ef;--c3:#40a02b;--or:#fe640b;--gr:#179299;--hd:'Inter',system-ui,sans-serif;--bd:'Inter',system-ui,sans-serif;--g:0;--rad:10px;--scan:0;--fbg:#eff1f5;--on1:#eff1f5;--tt:none;--cut:none;--cut2:none;--hero:linear-gradient(135deg,#dce0e8,#e6e9ef);--herobd:#ccd0da;--tab:rgba(230,233,239,.96);--hw:800}
+:root[data-skin=nord]{color-scheme:dark;--bg:#2e3440;--bgi:none;--panel:#3b4252;--line:#4c566a;--ink:#eceff4;--dim:#b4bccb;--c1:#88c0d0;--c2:#b48ead;--c3:#a3be8c;--or:#d08770;--gr:#8fbcbb;--hd:'Inter',system-ui,sans-serif;--bd:'Inter',system-ui,sans-serif;--g:0;--rad:6px;--scan:0;--fbg:#2e3440;--on1:#2e3440;--tt:none;--cut:none;--cut2:none;--hero:#3b4252;--herobd:#4c566a;--tab:rgba(46,52,64,.97);--hw:700}
+:root[data-skin=dracula]{color-scheme:dark;--bg:#282a36;--bgi:none;--panel:#21222c;--line:#44475a;--ink:#f8f8f2;--dim:#a4acd4;--c1:#8be9fd;--c2:#ff79c6;--c3:#50fa7b;--or:#ffb86c;--gr:#bd93f9;--hd:'JetBrains Mono',monospace;--bd:'Inter',system-ui,sans-serif;--g:0;--rad:6px;--scan:0;--fbg:#191a21;--on1:#282a36;--tt:none;--cut:none;--cut2:none;--hero:#44475a;--herobd:#6272a4;--tab:rgba(25,26,33,.97);--hw:800}
+:root[data-skin=gruvbox]{color-scheme:dark;--bg:#282828;--bgi:none;--panel:#32302f;--line:#504945;--ink:#ebdbb2;--dim:#a89984;--c1:#83a598;--c2:#d3869b;--c3:#fabd2f;--or:#fe8019;--gr:#b8bb26;--hd:'JetBrains Mono',monospace;--bd:'JetBrains Mono',monospace;--g:0;--rad:2px;--scan:0;--fbg:#1d2021;--on1:#1d2021;--tt:none;--cut:none;--cut2:none;--hero:#3c3836;--herobd:#665c54;--tab:rgba(29,32,33,.97);--hw:800}
+:root[data-skin=arch]{color-scheme:dark;--bg:#0f1316;--bgi:radial-gradient(90% 50% at 100% 0,#0b3d5c 0,transparent 70%);--panel:#171c21;--line:#27313b;--ink:#e6edf3;--dim:#8b98a5;--c1:#1793d1;--c2:#a882ff;--c3:#3fd17f;--or:#f0883e;--gr:#3fb9a5;--hd:'Noto Sans',system-ui,sans-serif;--bd:'Noto Sans',system-ui,sans-serif;--g:0;--rad:6px;--scan:0;--fbg:#0b0f12;--on1:#fff;--tt:none;--cut:none;--cut2:none;--hero:linear-gradient(135deg,#12324a,#171c21);--herobd:#1793d1;--tab:rgba(15,19,22,.97);--hw:800}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;background:var(--bg);color:var(--ink);font:var(--fs)/1.45 var(--bd);overflow-x:clip;-webkit-tap-highlight-color:transparent}
 body{background-image:var(--bgi);background-attachment:fixed;min-height:100vh;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
@@ -42,7 +51,11 @@ button,input,select{font:inherit;color:inherit}button{cursor:pointer;border:0;ba
 .szinfo.neg b{color:var(--or)}
 
 [data-skin=w95] .yrseg span{background:#000080;color:#fff}
-.who{font-size:13px;color:var(--dim);text-align:right;min-height:44px;padding:0;line-height:1.3}
+.whobox{display:flex;align-items:center;gap:2px}
+.pnav{width:34px;height:44px;font:800 20px var(--hd);color:var(--c1);flex:none}
+.pnav[hidden]{display:none}
+[data-skin=office] .pnav,[data-skin=w95] .pnav{color:#fff}
+.who{max-width:46vw;overflow:hidden;font-size:13px;color:var(--dim);text-align:right;min-height:44px;padding:0;line-height:1.3}
 .who strong{color:var(--c1);font-weight:700}
 [data-skin=office] .brand,[data-skin=office] .who,[data-skin=office] .who strong,[data-skin=office] .brand b{color:#fff}
 [data-skin=w95] .top{margin:8px -6px 0;padding:6px 8px;min-height:0;background:linear-gradient(90deg,#000080,#1084d0);color:#fff}
@@ -53,7 +66,7 @@ button,input,select{font:inherit;color:inherit}button{cursor:pointer;border:0;ba
 [data-skin=term] .mnav h1{font-size:34px}
 </style>
 <div class="wrap">
-  <div class="top"><div class="brand">BÉR<b>//</b>KALK</div><button class="who" id="who" aria-label="Személy és beállítások"></button></div>
+  <div class="top"><div class="brand">BÉR<b>//</b>KALK</div><div class="whobox"><button class="pnav" id="pprev" aria-label="Előző személy">‹</button><button class="who" id="who" aria-label="Személy és beállítások"></button><button class="pnav" id="pnext" aria-label="Következő személy">›</button></div></div>
   <div class="yrseg" id="yrseg"><button data-yd="-1" aria-label="Előző év">‹</button><span id="yrlbl">2027</span><button data-yd="1" aria-label="Következő év">›</button></div>
 </div>
 
@@ -254,6 +267,8 @@ button,input,select{font:inherit;color:inherit}button{cursor:pointer;border:0;ba
 </section>
 
 <style>
+.ver{position:fixed;right:10px;bottom:calc(68px + env(safe-area-inset-bottom));z-index:21;font:600 11px var(--bd);color:var(--dim);opacity:.8;pointer-events:none}
+@media (min-width:900px){.ver{bottom:8px;right:14px}}
 .tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;display:grid;grid-template-columns:repeat(3,1fr);background:var(--tab);border-top:1px solid var(--line);box-shadow:var(--bev);padding-bottom:env(safe-area-inset-bottom);backdrop-filter:blur(8px)}
 .tabs button{height:64px;font:700 13px var(--hd);letter-spacing:.04em;color:var(--dim);text-transform:var(--tt)}
 [data-skin=term] .tabs button{font-size:20px;font-weight:400}
@@ -262,6 +277,7 @@ button,input,select{font:inherit;color:inherit}button{cursor:pointer;border:0;ba
 [data-skin=w95] .tabs button{height:52px;box-shadow:var(--bev);color:#000}
 [data-skin=w95] .tabs button[aria-selected=true]{box-shadow:var(--sunk);background:repeating-conic-gradient(#c0c0c0 0 25%,#fff 0 50%) 0 0/2px 2px;text-shadow:none;font-weight:700}
 </style>
+<div class="ver" id="ver">v__APPVER__</div>
 <nav class="tabs" role="tablist"><button data-tab="month" aria-selected="true">Hónap</button><button data-tab="year">Év</button><button data-tab="set">Beállítás</button></nav>
 
 <style>
@@ -450,7 +466,16 @@ const SKINS = [
   ['win11','Windows 11','#eef3fb','#1b1b1b',"'Segoe UI','Open Sans',sans-serif",['#0067c0','#8b3fd1','#0f7b0f'],1],
   ['w95','Windows 95','#008080','#ffffff',"Tahoma,Arial,sans-serif",['#000080','#c0c0c0','#800080'],0],
   ['term','Terminál','#010a03','#3dff6e',"'VT323',monospace",['#3dff6e','#ffb000','#d4ffde'],0],
-  ['pastel','Pasztell','#fdf0f5','#3b2f4a',"'Nunito',sans-serif",['#2f86ad','#b8478e','#2f7d5c'],1]];
+  ['pastel','Pasztell','#fdf0f5','#3b2f4a',"'Nunito',sans-serif",['#2f86ad','#b8478e','#2f7d5c'],1],
+  ['adwaita','GNOME Adwaita','#fafafa','#2e3436',"'Cantarell',sans-serif",['#3584e4','#9141ac','#26a269'],1],
+  ['adwdark','Adwaita sötét','#242424','#ffffff',"'Cantarell',sans-serif",['#78aeed','#dc8add','#8ff0a4'],0],
+  ['breeze','KDE Breeze Dark','#1b1e20','#fcfcfc',"'Noto Sans',sans-serif",['#3daee9','#b07fd0','#27ae60'],0],
+  ['mocha','Catppuccin Mocha','#1e1e2e','#cdd6f4',"'Inter',sans-serif",['#89b4fa','#cba6f7','#a6e3a1'],0],
+  ['latte','Catppuccin Latte','#eff1f5','#4c4f69',"'Inter',sans-serif",['#1e66f5','#8839ef','#40a02b'],1],
+  ['nord','Nord','#2e3440','#eceff4',"'Inter',sans-serif",['#88c0d0','#b48ead','#a3be8c'],0],
+  ['dracula','Dracula','#282a36','#f8f8f2',"'JetBrains Mono',monospace",['#8be9fd','#ff79c6','#50fa7b'],0],
+  ['gruvbox','Gruvbox','#282828','#ebdbb2',"'JetBrains Mono',monospace",['#83a598','#d3869b','#fabd2f'],0],
+  ['arch','Arch Linux','#0f1316','#1793d1',"'Noto Sans',sans-serif",['#1793d1','#a882ff','#3fd17f'],0]];
 const KEY = 'berkalk2027:v1';
 const $ = id => document.getElementById(id);
 let show = false;
@@ -564,6 +589,7 @@ function renderMonth() {
   for (const e of document.querySelectorAll('[data-m]')) { if (document.activeElement !== e) e.value = mo[e.dataset.m] ?? ''; }
   $('m-td').placeholder = String(ME.set.td);
   $('who').innerHTML = esc(ME.name) + '<br><strong>' + ME.set.shift + '</strong> műszak';
+  $('pprev').hidden = $('pnext').hidden = st.people.length < 2;
   $('ytitle').textContent = st.year + ' egész évben';
 }
 function esc(s) { return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
@@ -685,9 +711,12 @@ $('pdel').onclick = () => {
   const b = $('pdel'); if (st.people.length < 2) return;
   if (!b.dataset.arm) { b.dataset.arm = 1; b.textContent = 'Biztos? „' + ME.name + '” törlése'; setTimeout(() => { delete b.dataset.arm; b.textContent = 'Személy törlése'; }, 3000); return; }
   delete b.dataset.arm; b.textContent = 'Személy törlése';
-  st.people = st.people.filter(p => p.id !== ME.id); st.active = st.people[0].id; sync(); save(); renderAll();
+  st.people = st.people.filter(p => p.id !== ME.id); st.active = st.people[0].id; sync(); save(); { const v = $('ver'); if (!/\d/.test(v.textContent)) v.textContent = 'fejlesztői változat'; }
+renderAll();
 };
 $('who').addEventListener('click', () => tab('set'));
+function stepPerson(d) { const n = st.people.length; if (n < 2) return; const i = st.people.findIndex(p => p.id === ME.id); st.active = st.people[(i + d + n) % n].id; sync(); save(); renderAll(); }
+$('pprev').onclick = () => stepPerson(-1); $('pnext').onclick = () => stepPerson(1);
 
 // ---- adatfájl mentése / megnyitása ----
 function fileName() { const d = new Date(); return `berkalkulator-adatok-${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}.json`; }
@@ -728,6 +757,7 @@ $('impok').onclick = () => {
 };
 $('impno').onclick = () => { $('imp').hidden = true; incoming = []; };
 
+{ const v = $('ver'); if (!/\d/.test(v.textContent)) v.textContent = 'fejlesztői változat'; }
 renderAll();
 
 }

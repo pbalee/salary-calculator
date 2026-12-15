@@ -105,7 +105,9 @@ A **Beállítás → Személyek és adatfájl** résznél:
 A fájl telefonról gépre és gépről telefonra is átvihető.
 
 ### Témák
-A **Beállítás → Megjelenés** résznél: Cyberpunk, Iroda, Windows 11, Windows 95, Terminál, Pasztell.
+A **Beállítás → Megjelenés** résznél: Cyberpunk, Iroda, Windows 11, Windows 95, Terminál, Pasztell, GNOME Adwaita (világos és sötét), KDE Breeze Dark, Catppuccin Mocha és Latte, Nord, Dracula, Gruvbox, Arch Linux.
+
+A jobb felső sarokban a név melletti **‹ ›** nyilakkal válthatsz a személyek között (ha több van). A jobb alsó sarokban látszik a verziószám.
 
 ---
 

@@ -27,6 +27,8 @@ jobs:
           else
             echo "::warning::Nincs KEYSTORE_B64 titok – ideiglenes kulccsal írom alá, frissítéskor újratelepítés kellhet."
           fi
+      - name: Verziószám a felületbe
+        run: sed -i "s/__APPVER__/1.0.${{ github.run_number }}/g" app/src/main/assets/index.html
       - name: Fordítás
         env:
           KS_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
@@ -56,7 +58,7 @@ jobs:
         if: runner.os == 'Linux'
         run: sudo apt-get update && sudo apt-get install -y libarchive-tools
       - name: Felület bemásolása
-        run: mkdir -p web && cp ../app/src/main/assets/index.html web/index.html
+        run: mkdir -p web && cp ../app/src/main/assets/index.html web/index.html && sed -i "s/__APPVER__/1.0.${{ github.run_number }}/g" web/index.html
       - run: npm version "1.0.${{ github.run_number }}" --no-git-tag-version
       - run: npm install --no-audit --no-fund
       - run: npm run dist
