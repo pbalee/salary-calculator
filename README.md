@@ -91,7 +91,7 @@ Ha megadtad az éves keretet, a naptár felett látszik, mennyi szabadság vehet
 Egy 12 órás szabadnap **1,5 napnak** számít (8 óra = 1 nap).
 
 ### Évek
-Felül a **‹ 2027 ›** nyilakkal válthatsz évet (2020–2060). A beosztást minden évre a 2027-es hivatalos
+A hónapok között a **‹ ›** nyilakkal vagy oldalra húzással lapozhatsz, és az év határán is átlép (decemberből a következő év januárjára). A **hónap nevére koppintva** a mai hónapra ugrik. Felül a **‹ 2027 ›** nyilakkal egész évet is válthatsz (2020–2060). A beosztást minden évre a 2027-es hivatalos
 beosztás 28 napos ciklusából számolja, az ünnepnapokat (húsvét és pünkösd is) magától tudja.
 Az **Év** fül az egész év utalásait mutatja.
 

@@ -49,7 +49,7 @@ button,input,select{font:inherit;color:inherit}button{cursor:pointer;border:0;ba
 [data-skin=w95] .brand,[data-skin=w95] .brand b,[data-skin=w95] .who,[data-skin=w95] .who strong{color:#fff;letter-spacing:0}
 .mnav{display:flex;align-items:center;gap:8px;margin:8px 0 12px}
 .mnav button{width:44px;height:44px;border:1px solid var(--line);background:var(--panel);clip-path:var(--cut2);border-radius:var(--rad);box-shadow:var(--bev);font:800 18px var(--hd);color:var(--c1)}
-.mnav h1{flex:1;margin:0;text-align:center;font:var(--hw) clamp(20px,6vw,28px)/1.05 var(--hd);letter-spacing:.03em;text-transform:var(--tt)}
+.mnav h1{cursor:pointer;flex:1;margin:0;text-align:center;font:var(--hw) clamp(20px,6vw,28px)/1.05 var(--hd);letter-spacing:.03em;text-transform:var(--tt)}
 [data-skin=term] .mnav h1{font-size:34px}
 </style>
 <div class="wrap">
@@ -619,7 +619,15 @@ $('kidseg').addEventListener('click', e => { const b = e.target.closest('button'
 $('shiftseg').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; ME.set.shift = b.dataset.sh; save(); renderAll(); });
 $('reset').addEventListener('click', () => { const b = $('reset'); if (b.dataset.arm) { const keep = {id: ME.id, name: ME.name}; Object.assign(ME, newPerson(keep.name), keep); save(); renderAll(); b.textContent = 'Személy adatainak törlése (alapra)'; delete b.dataset.arm; } else { b.dataset.arm = 1; b.textContent = 'Biztos? Koppints újra'; setTimeout(() => { delete b.dataset.arm; b.textContent = 'Személy adatainak törlése (alapra)'; }, 3000); } });
 
-function go(d) { st.cur = Math.min(12, Math.max(1, st.cur + d)); save(); renderMonth(); }
+function go(d) {
+  let m = st.cur + d, y = st.year;
+  if (m < 1) { m = 12; y--; } else if (m > 12) { m = 1; y++; }
+  if (y < 2020 || y > 2060) return;
+  const yc = y !== st.year; st.cur = m; st.year = y; save(); renderMonth();
+  if (yc) { renderYear(); renderSet(); }
+}
+// a hónap nevére koppintva: ugrás a mai hónapra
+$('mtitle').addEventListener('click', () => { const t = new Date(), y = t.getFullYear(); if (y < 2020 || y > 2060) return; const yc = y !== st.year; st.year = y; st.cur = t.getMonth() + 1; save(); renderMonth(); if (yc) { renderYear(); renderSet(); } });
 $('prev').onclick = () => go(-1); $('next').onclick = () => go(1);
 let tx = null, ty = null;
 $('v-month').addEventListener('touchstart', e => { if (e.target.closest('input,details')) return; tx = e.touches[0].clientX; ty = e.touches[0].clientY; }, {passive: true});
