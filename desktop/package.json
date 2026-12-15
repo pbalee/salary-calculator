@@ -1,0 +1,73 @@
+{
+  "name": "berkalkulator",
+  "productName": "Berkalkulator",
+  "version": "1.0.0",
+  "description": "Bérkalkulátor folyamatos 12 órás műszakrendhez",
+  "main": "main.js",
+  "homepage": "https://github.com/pbalee/salary-calculator",
+  "author": {
+    "name": "pbalee",
+    "email": "pbalee@users.noreply.github.com"
+  },
+  "license": "UNLICENSED",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --publish never"
+  },
+  "devDependencies": {
+    "electron": "33.2.1",
+    "electron-builder": "25.1.8"
+  },
+  "build": {
+    "appId": "hu.berkalk.desktop",
+    "productName": "Berkalkulator",
+    "files": [
+      "main.js",
+      "preload.js",
+      "web/**/*",
+      "build/icon.png"
+    ],
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "win": {
+      "target": [
+        "portable"
+      ],
+      "icon": "build/icon.png"
+    },
+    "portable": {
+      "artifactName": "Berkalkulator-Windows-Portable.${ext}"
+    },
+    "linux": {
+      "target": [
+        "AppImage",
+        "pacman"
+      ],
+      "category": "Office",
+      "icon": "build/icon.png",
+      "synopsis": "Bérkalkulátor 12 órás műszakrendhez",
+      "artifactName": "Berkalkulator-Linux.${ext}",
+      "executableName": "berkalkulator"
+    },
+    "publish": null,
+    "pacman": {
+      "depends": [
+        "gtk3",
+        "nss",
+        "alsa-lib",
+        "libxss",
+        "libxtst",
+        "libdrm",
+        "mesa",
+        "at-spi2-core",
+        "xdg-utils"
+      ]
+    }
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/pbalee/salary-calculator.git"
+  }
+}

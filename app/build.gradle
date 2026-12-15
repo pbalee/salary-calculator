@@ -1,0 +1,31 @@
+plugins { id 'com.android.application' }
+def runNo = (System.getenv('GITHUB_RUN_NUMBER') ?: '1').toInteger()
+def ksFile = System.getenv('KS_FILE')
+android {
+    namespace 'hu.berkalk'
+    compileSdk 34
+    defaultConfig {
+        applicationId 'hu.berkalk.app'
+        minSdk 24
+        targetSdk 34
+        versionCode runNo
+        versionName "1.0.${runNo}"
+    }
+    signingConfigs {
+        if (ksFile) {
+            release {
+                storeFile file(ksFile)
+                storePassword System.getenv('KS_PASSWORD')
+                keyAlias 'berkalk'
+                keyPassword System.getenv('KS_PASSWORD')
+            }
+        }
+    }
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig ksFile ? signingConfigs.release : signingConfigs.debug
+        }
+    }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+}

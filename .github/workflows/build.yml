@@ -1,0 +1,96 @@
+name: Build (Android, Windows, Linux)
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v5
+        with:
+          gradle-version: '8.9'
+      - name: Aláíró kulcs (ha van KEYSTORE_B64 titok)
+        env:
+          KEYSTORE_B64: ${{ secrets.KEYSTORE_B64 }}
+        run: |
+          if [ -n "$KEYSTORE_B64" ]; then
+            echo "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/release.jks"
+            echo "KS_FILE=$RUNNER_TEMP/release.jks" >> "$GITHUB_ENV"
+          else
+            echo "::warning::Nincs KEYSTORE_B64 titok – ideiglenes kulccsal írom alá, frissítéskor újratelepítés kellhet."
+          fi
+      - name: Fordítás
+        env:
+          KS_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+        run: gradle assembleRelease --no-daemon
+      - run: mkdir out && cp app/build/outputs/apk/release/app-release.apk out/Berkalkulator-2027.apk
+      - uses: actions/upload-artifact@v5
+        with:
+          name: android
+          path: out/*
+
+  desktop:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+        working-directory: desktop
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '20'
+      - name: Pacman-csomaghoz szükséges eszköz
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y libarchive-tools
+      - name: Felület bemásolása
+        run: mkdir -p web && cp ../app/src/main/assets/index.html web/index.html
+      - run: npm version "1.0.${{ github.run_number }}" --no-git-tag-version
+      - run: npm install --no-audit --no-fund
+      - run: npm run dist
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Kész fájlok
+        run: mkdir -p ../out && cp dist/Berkalkulator-* ../out/ && ls -la ../out
+      - uses: actions/upload-artifact@v5
+        with:
+          name: desktop-${{ runner.os }}
+          path: out/*
+
+  release:
+    needs: [android, desktop]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v5
+        with:
+          path: out
+          merge-multiple: true
+      - run: ls -la out
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0.${{ github.run_number }}
+          name: Bérkalkulátor – v1.0.${{ github.run_number }}
+          body: |
+            **Android:** Berkalkulator-2027.apk – töltsd le a telefonra és nyisd meg.
+            **Windows (telepítés nélkül):** Berkalkulator-Windows-Portable.exe – csak el kell indítani.
+            **Arch Linux:** `sudo pacman -U Berkalkulator-Linux.pacman` – vagy az AppImage: `chmod +x Berkalkulator-Linux.AppImage` és indítás (kell hozzá a `fuse2` csomag).
+
+            Mindig a legfrissebb:
+            - https://github.com/pbalee/salary-calculator/releases/latest/download/Berkalkulator-2027.apk
+            - https://github.com/pbalee/salary-calculator/releases/latest/download/Berkalkulator-Windows-Portable.exe
+            - https://github.com/pbalee/salary-calculator/releases/latest/download/Berkalkulator-Linux.pacman
+            - https://github.com/pbalee/salary-calculator/releases/latest/download/Berkalkulator-Linux.AppImage
+          files: out/*
+          make_latest: true
