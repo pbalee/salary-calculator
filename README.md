@@ -80,6 +80,8 @@ A naptárban a beosztásod látszik. Ha valami másképp alakult, **koppints a n
 - **Túlóra a műszak előtt vagy után:** órában a „Túlóra a műszak előtt/után” mezőbe.
 - **Műszakcsere:** az egyik napot állítsd **O**-ra, a másikat **N**-re vagy **É**-re.
 
+A napra koppintva azt is látod, aznap melyik műszak dolgozik nappal és éjjel, és melyik pihen.
+
 A sárga pötty jelzi a módosított napokat, a narancs dátum az ünnepnapot.
 
 ### Összegek
