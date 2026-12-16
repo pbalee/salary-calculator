@@ -45,6 +45,12 @@ button,input,select{font:inherit;color:inherit}button{cursor:pointer;border:0;ba
 .yrseg{display:flex;gap:2px;margin:6px 0 0;border:1px solid var(--line);border-radius:var(--rad);overflow:hidden;box-shadow:var(--bev)}
 .yrseg button{width:64px;height:40px;font:800 18px var(--hd);color:var(--c1);background:var(--panel)}
 .yrseg span{flex:1;display:flex;align-items:center;justify-content:center;font:var(--hw) 17px var(--hd);background:var(--c1);color:var(--on1)}
+.nowbar{display:flex;align-items:center;gap:12px;margin:0 0 10px;padding:8px 12px;border:1px solid var(--line);background:var(--panel);border-radius:var(--rad);box-shadow:var(--bev);font-size:14px}
+.nowbar .sh{flex:none;width:44px;height:44px;display:grid;place-items:center;font:var(--hw) 24px var(--hd);border:2px solid var(--k);color:var(--k);border-radius:var(--rad);text-shadow:0 0 calc(10px*var(--g)) var(--k)}
+.nowbar .tx{flex:1;line-height:1.3}
+.nowbar .tx b{color:var(--k)}
+.nowbar small{display:block;color:var(--dim);font-size:12.5px}
+.nowbar.me{border-color:var(--k)}
 .szinfo{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;margin:0 0 10px;padding:8px 12px;border:1px solid var(--line);border-left:3px solid var(--c3);background:var(--panel);border-radius:var(--rad);box-shadow:var(--bev);font-size:14px}
 .szinfo b{font:700 16px var(--hd);color:var(--c3)}
 .szinfo small{color:var(--dim);font-size:12.5px}
@@ -121,6 +127,7 @@ button,input,select{font:inherit;color:inherit}button{cursor:pointer;border:0;ba
 [data-skin=w95] .mnav h1,[data-skin=w95] #v-month>.card+.card~*,[data-skin=w95] .yr>.hint,[data-skin=w95] #v-set>.hint,[data-skin=w95] .save{color:#fff}
 [data-skin=w95] .yr #bars{background:#c0c0c0;box-shadow:var(--bev);padding:4px 8px}
 </style>
+<div class="nowbar" id="nowbar"></div>
 <div class="szinfo" id="szinfo" hidden></div>
 <section class="cal">
   <div class="dow"><div>H</div><div>K</div><div>Sze</div><div>Cs</div><div>P</div><div>Szo</div><div>V</div></div>
@@ -623,7 +630,7 @@ function renderSet() {
   $('kedvinfo').textContent = ka ? `Adóalap-csökkentés: ${fp(ka)}/hó, ez kb. ${fp(+ME.set.kedv > 0 ? Math.round(ka * 0.15) : Math.min(5, +ME.set.kids) * [0,20000,40000,66000][Math.min(3, +ME.set.kids)])} több nettó havonta.${+ME.set.kedv > 0 ? ' (egyéni összeg)' : ''}` : 'Nincs családi kedvezmény.';
   for (const b of document.querySelectorAll('#skins .sk')) b.setAttribute('aria-pressed', b.dataset.skin === (st.skin || 'cyber'));
 }
-function renderAll() { applySkin(); renderMonth(); renderYear(); renderSet(); }
+function renderAll() { applySkin(); renderNow(); renderMonth(); renderYear(); renderSet(); }
 
 const num = v => { const t = String(v).replace(/\s/g,'').replace(',', '.'); return t === '' ? '' : (isNaN(+t) ? '' : +t); };
 document.addEventListener('input', e => {
@@ -711,7 +718,26 @@ $('pdel').onclick = () => {
   const b = $('pdel'); if (st.people.length < 2) return;
   if (!b.dataset.arm) { b.dataset.arm = 1; b.textContent = 'Biztos? „' + ME.name + '” törlése'; setTimeout(() => { delete b.dataset.arm; b.textContent = 'Személy törlése'; }, 3000); return; }
   delete b.dataset.arm; b.textContent = 'Személy törlése';
-  st.people = st.people.filter(p => p.id !== ME.id); st.active = st.people[0].id; sync(); save(); { const v = $('ver'); if (!/\d/.test(v.textContent)) v.textContent = 'fejlesztői változat'; }
+  st.people = st.people.filter(p => p.id !== ME.id); st.active = st.people[0].id; sync(); save(); // ---- most dolgozó műszak (általános beosztás szerint) ----
+function nowShift(t = new Date()) {
+  const h = t.getHours(), kind = h >= 6 && h < 18 ? 'N' : 'É', day = new Date(t.getFullYear(), t.getMonth(), t.getDate() - (h < 6 ? 1 : 0));
+  const who = (k, d) => [...'ABCD'].find(s => baseCode(s, d.getFullYear(), d.getMonth() + 1, d.getDate()) === k);
+  const cur = who(kind, day);
+  const nd = kind === 'N' ? day : new Date(day.getFullYear(), day.getMonth(), day.getDate() + 1);
+  const nk = kind === 'N' ? 'É' : 'N', nxt = who(nk, nd);
+  const ends = kind === 'N' ? 18 : 6, mins = ((ends * 60 - (h * 60 + t.getMinutes())) % 1440 + 1440) % 1440;
+  return {cur, kind, nxt, nk, ends, mins};
+}
+function renderNow() {
+  const n = nowShift(), b = $('nowbar'), mine = n.cur === ME.set.shift, nextMine = n.nxt === ME.set.shift;
+  const k = n.kind === 'N' ? 'var(--c1)' : 'var(--c2)';
+  b.style.setProperty('--k', k); b.classList.toggle('me', mine);
+  const left = n.mins >= 60 ? Math.floor(n.mins / 60) + ' ó ' + (n.mins % 60) + ' p' : n.mins + ' perc';
+  b.innerHTML = `<span class="sh">${n.cur}</span><span class="tx">Most ${n.cur === 'A' ? 'az' : 'a'} <b>${n.cur} műszak</b> dolgozik (${n.kind === 'N' ? 'nappal, 06–18' : 'éjszaka, 18–06'})${mine ? ' – <b>te is</b>' : ''}<small>${String(n.ends).padStart(2, '0')}:00-tól (${left} múlva): ${n.nxt} műszak, ${n.nk === 'N' ? 'nappal' : 'éjszaka'}${nextMine ? ' – te jössz' : ''}</small></span>`;
+}
+setInterval(renderNow, 30000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) renderNow(); });
+{ const v = $('ver'); if (!/\d/.test(v.textContent)) v.textContent = 'fejlesztői változat'; }
 renderAll();
 };
 $('who').addEventListener('click', () => tab('set'));
@@ -757,6 +783,25 @@ $('impok').onclick = () => {
 };
 $('impno').onclick = () => { $('imp').hidden = true; incoming = []; };
 
+// ---- most dolgozó műszak (általános beosztás szerint) ----
+function nowShift(t = new Date()) {
+  const h = t.getHours(), kind = h >= 6 && h < 18 ? 'N' : 'É', day = new Date(t.getFullYear(), t.getMonth(), t.getDate() - (h < 6 ? 1 : 0));
+  const who = (k, d) => [...'ABCD'].find(s => baseCode(s, d.getFullYear(), d.getMonth() + 1, d.getDate()) === k);
+  const cur = who(kind, day);
+  const nd = kind === 'N' ? day : new Date(day.getFullYear(), day.getMonth(), day.getDate() + 1);
+  const nk = kind === 'N' ? 'É' : 'N', nxt = who(nk, nd);
+  const ends = kind === 'N' ? 18 : 6, mins = ((ends * 60 - (h * 60 + t.getMinutes())) % 1440 + 1440) % 1440;
+  return {cur, kind, nxt, nk, ends, mins};
+}
+function renderNow() {
+  const n = nowShift(), b = $('nowbar'), mine = n.cur === ME.set.shift, nextMine = n.nxt === ME.set.shift;
+  const k = n.kind === 'N' ? 'var(--c1)' : 'var(--c2)';
+  b.style.setProperty('--k', k); b.classList.toggle('me', mine);
+  const left = n.mins >= 60 ? Math.floor(n.mins / 60) + ' ó ' + (n.mins % 60) + ' p' : n.mins + ' perc';
+  b.innerHTML = `<span class="sh">${n.cur}</span><span class="tx">Most ${n.cur === 'A' ? 'az' : 'a'} <b>${n.cur} műszak</b> dolgozik (${n.kind === 'N' ? 'nappal, 06–18' : 'éjszaka, 18–06'})${mine ? ' – <b>te is</b>' : ''}<small>${String(n.ends).padStart(2, '0')}:00-tól (${left} múlva): ${n.nxt} műszak, ${n.nk === 'N' ? 'nappal' : 'éjszaka'}${nextMine ? ' – te jössz' : ''}</small></span>`;
+}
+setInterval(renderNow, 30000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) renderNow(); });
 { const v = $('ver'); if (!/\d/.test(v.textContent)) v.textContent = 'fejlesztői változat'; }
 renderAll();
 

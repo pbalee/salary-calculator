@@ -61,6 +61,9 @@ Ennyi elég: a **Hónap** fülön már látod a beosztást és a várható utal�
 
 ## Használat
 
+### Most dolgozó műszak
+A Hónap fül tetején mindig látszik, **melyik műszak dolgozik éppen most** (nappal 06–18, éjszaka 18–06), és hogy a következő váltáskor melyik jön, hány perc múlva. Ha a te műszakod, azt is jelzi. Ez az általános beosztás szerint számol, a műszakcseréket nem ismeri.
+
 ### Naptár
 A naptárban a beosztásod látszik. Ha valami másképp alakult, **koppints a napra**:
 
