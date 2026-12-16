@@ -284,9 +284,8 @@ button,input,select{font:inherit;color:inherit}button{cursor:pointer;border:0;ba
   <div class="card"><h2>Nyomtatás / PDF</h2><div class="rows">
     <div class="fld"><label>Ettől</label><div class="prow"><select id="pr-m1"></select><select id="pr-y1"></select></div></div>
     <div class="fld"><label>Eddig</label><div class="prow"><select id="pr-m2"></select><select id="pr-y2"></select></div></div>
-    <label class="chk"><input type="checkbox" id="pr-money" checked> <span>Bérösszegek is (bérlap szerinti tételek, utalás)</span></label>
     <button class="pbtn hi" id="pr-go" style="width:100%">PDF készítése</button>
-    <p class="hint">Minden hónap egy oldal, a kiválasztott témában: beosztás, szabadság, túlóra, rövidebb napok, az eltérések listája és a szabadság-keret. Telefonon a nyomtatás ablakban válaszd a „Mentés PDF-ként” lehetőséget.</p>
+    <p class="hint">A kiválasztott időszak (legfeljebb 12 hónap) egyetlen A4-es lapra kerül, a kiválasztott témában: beosztás, szabadság, túlóra, rövidebb napok, eltérések és szabadság-keret. Bérösszeg nincs rajta. Telefonon a nyomtatás ablakban válaszd a „Mentés PDF-ként” lehetőséget.</p>
   </div></div>
   <p class="save" id="saved"></p>
   <button class="btn" id="reset">Személy adatainak törlése (alapra)</button>
@@ -384,33 +383,31 @@ button,input,select{font:inherit;color:inherit}button{cursor:pointer;border:0;ba
 <div id="printarea"></div>
 <style>
 #printarea{display:none}
-.pmonth{padding:12mm 12mm 10mm;color:var(--ink);font:10.5pt/1.35 var(--bd);break-after:page;page-break-after:always}
-.pmonth:last-child{break-after:auto;page-break-after:auto}
-.ph{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2px solid var(--c1);padding-bottom:3mm;margin-bottom:4mm}
-.ph h1{margin:0;font:var(--hw) 22pt/1 var(--hd);color:var(--ink);text-transform:var(--tt)}
-.ph div{text-align:right;color:var(--dim);font-size:10pt}
-.ph div b{color:var(--c1)}
-.pgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:1.5mm;margin-bottom:4mm}
-.pgrid .dw{text-align:center;color:var(--dim);font-size:9pt}
-.pgrid .pc{--k:var(--line);position:relative;height:17mm;border:1px solid color-mix(in srgb,var(--k) 60%,transparent);background:color-mix(in srgb,var(--k) 9%,var(--panel));border-radius:min(var(--rad),6px);display:flex;flex-direction:column;align-items:center;justify-content:center}
-.pgrid .pc .n{position:absolute;top:1mm;left:1.5mm;font-size:8pt;color:var(--dim)}
-.pgrid .pc .c{font:var(--hw) 14pt var(--hd);color:var(--k)}
-.pgrid .pc .h{font-size:8pt;color:var(--c3)}
-.pgrid .pc.k-O{background:var(--panel)}.pgrid .pc.k-O .c{color:var(--dim);opacity:.5}
+.psheet{padding:10mm;color:var(--ink);font:9pt/1.3 var(--bd);height:297mm;box-sizing:border-box;overflow:hidden;display:flex;flex-direction:column}
+.ph{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2px solid var(--c1);padding-bottom:2.5mm;margin-bottom:4mm;flex:none}
+.ph h1{margin:0;font:var(--hw) 16pt/1 var(--hd);color:var(--ink);text-transform:var(--tt)}
+.ph div{text-align:right;color:var(--dim);font-size:9pt}
+.ph div b{color:var(--c1);font-size:10.5pt}
+.pmgrid{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:4mm 6mm;align-content:start;flex:1}
+.pm h2{margin:0 0 1mm;font:700 var(--tf)/1.15 var(--hd);color:var(--c1);white-space:nowrap}
+.pgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:.7mm}
+.pgrid .dw{text-align:center;color:var(--dim);font-size:var(--df);line-height:1.2}
+.pgrid .pc{--k:var(--line);position:relative;height:var(--ch);border:1px solid color-mix(in srgb,var(--k) 60%,transparent);background:color-mix(in srgb,var(--k) 10%,var(--panel));border-radius:min(var(--rad),3px);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.pgrid .pc .n{position:absolute;top:.25mm;left:.5mm;font-size:var(--nf);line-height:1;color:var(--dim)}
+.pgrid .pc .c{font:var(--hw) var(--cf)/1 var(--hd);color:var(--k)}
+.pgrid .pc .h{position:absolute;bottom:.2mm;right:.5mm;font-size:var(--nf);line-height:1;color:var(--c3)}
+.pgrid .pc.k-O{background:var(--panel)}.pgrid .pc.k-O .c{color:var(--dim);opacity:.45}
 .pgrid .pc.k-N{--k:var(--c1)}.pgrid .pc.k-É{--k:var(--c2)}.pgrid .pc.k-SZ{--k:var(--c3)}.pgrid .pc.k-B{--k:var(--or)}.pgrid .pc.k-TN,.pgrid .pc.k-TÉ{--k:var(--gr)}
 .pgrid .pc.hol .n{color:var(--or);font-weight:700}
-.pgrid .pc.mod::after{content:"";position:absolute;top:1.2mm;right:1.2mm;width:1.6mm;height:1.6mm;border-radius:50%;background:var(--c3)}
-.pcols{display:grid;grid-template-columns:1fr 1fr;gap:6mm}
-.pcols h3{margin:0 0 2mm;font:700 11pt var(--hd);color:var(--c1)}
-.pcols ul{margin:0;padding-left:4mm}
-.pcols li{margin:0 0 1mm}
-.prw{display:flex;justify-content:space-between;gap:4mm;border-bottom:1px dashed var(--line);padding:.8mm 0}
-.prw.t{font-weight:700;color:var(--c3);border:0}
-.putal{margin-top:2mm;padding:2mm 3mm;border:1px solid var(--c1);border-radius:min(var(--rad),6px);display:flex;justify-content:space-between;align-items:baseline}
-.putal b{font:var(--hw) 16pt var(--hd);color:var(--c3)}
-.pstat{margin-top:4mm;display:flex;flex-wrap:wrap;gap:2mm 6mm;font-size:9.5pt;color:var(--dim)}
-.pstat b{color:var(--ink)}
-.pfoot{margin-top:5mm;font-size:8pt;color:var(--dim);display:flex;justify-content:space-between}
+.pgrid .pc.mod{outline:1px solid var(--c3);outline-offset:-1px}
+.pnote{margin-top:.8mm;font-size:var(--ntf);color:var(--dim);line-height:1.25;min-height:1.25em}
+.pnote b{color:var(--ink)}
+[data-skin=w95] .psheet{background:#c0c0c0}
+.psum{flex:none;margin-top:4mm;display:grid;grid-template-columns:repeat(auto-fit,minmax(38mm,1fr));gap:2mm}
+.psum div{border:1px solid var(--line);border-left:2px solid var(--c1);padding:1.5mm 2.5mm;border-radius:min(var(--rad),4px);background:var(--panel)}
+.psum span{display:block;color:var(--dim);font-size:8pt}
+.psum b{font:var(--hw) 11pt var(--hd)}
+.pfoot{flex:none;margin-top:3mm;font-size:7.5pt;color:var(--dim);display:flex;justify-content:space-between;gap:6mm}
 @media print{
   @page{size:A4;margin:0}
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
@@ -789,85 +786,6 @@ $('pdel').onclick = () => {
   if (!b.dataset.arm) { b.dataset.arm = 1; b.textContent = 'Biztos? „' + ME.name + '” törlése'; setTimeout(() => { delete b.dataset.arm; b.textContent = 'Személy törlése'; }, 3000); return; }
   delete b.dataset.arm; b.textContent = 'Személy törlése';
   st.people = st.people.filter(p => p.id !== ME.id); st.active = st.people[0].id; sync(); save(); const lname = sh => st.leaders && st.leaders.on && st.leaders[sh] ? ' (' + esc(st.leaders[sh]) + ')' : '';
-// ---- most dolgozó műszak (általános beosztás szerint) ----
-function nowShift(t = new Date()) {
-  const h = t.getHours(), kind = h >= 6 && h < 18 ? 'N' : 'É', day = new Date(t.getFullYear(), t.getMonth(), t.getDate() - (h < 6 ? 1 : 0));
-  const who = (k, d) => [...'ABCD'].find(s => baseCode(s, d.getFullYear(), d.getMonth() + 1, d.getDate()) === k);
-  const cur = who(kind, day);
-  const nd = kind === 'N' ? day : new Date(day.getFullYear(), day.getMonth(), day.getDate() + 1);
-  const nk = kind === 'N' ? 'É' : 'N', nxt = who(nk, nd);
-  const ends = kind === 'N' ? 18 : 6, mins = ((ends * 60 - (h * 60 + t.getMinutes())) % 1440 + 1440) % 1440;
-  return {cur, kind, nxt, nk, ends, mins};
-}
-function renderNow() {
-  const n = nowShift(), b = $('nowbar'), mine = n.cur === ME.set.shift, nextMine = n.nxt === ME.set.shift;
-  const k = n.kind === 'N' ? 'var(--c1)' : 'var(--c2)';
-  b.style.setProperty('--k', k); b.classList.toggle('me', mine);
-  const left = n.mins >= 60 ? Math.floor(n.mins / 60) + ' ó ' + (n.mins % 60) + ' p' : n.mins + ' perc';
-  b.innerHTML = `<span class="sh">${n.cur}</span><span class="tx">Most ${n.cur === 'A' ? 'az' : 'a'} <b>${n.cur} műszak</b>${lname(n.cur)} dolgozik (${n.kind === 'N' ? 'nappal, 06–18' : 'éjszaka, 18–06'})${mine ? ' – <b>te is</b>' : ''}<small>${String(n.ends).padStart(2, '0')}:00-tól (${left} múlva): ${n.nxt} műszak${lname(n.nxt)}, ${n.nk === 'N' ? 'nappal' : 'éjszaka'}${nextMine ? ' – te jössz' : ''}</small></span>`;
-}
-setInterval(renderNow, 30000);
-document.addEventListener('visibilitychange', () => { if (!document.hidden) renderNow(); });
-// ---- nyomtatás / PDF ----
-{
-  const mo = MON.map((n, i) => `<option value="${i+1}">${n}</option>`).join(''), yo = Array.from({length: 41}, (_, i) => `<option>${2020 + i}</option>`).join('');
-  for (const id of ['pr-m1','pr-m2']) $(id).innerHTML = mo;
-  for (const id of ['pr-y1','pr-y2']) $(id).innerHTML = yo;
-}
-function prDefaults() { for (const [m, y] of [['pr-m1','pr-y1'],['pr-m2','pr-y2']]) { $(m).value = st.cur; $(y).value = st.year; } }
-function buildReport(y1, m1, y2, m2, money) {
-  const out = []; let y = y1, m = m1, guard = 0;
-  const ld = st.leaders && st.leaders.on && st.leaders[ME.set.shift] ? ' · vezető: ' + esc(st.leaders[ME.set.shift]) : '';
-  while ((y < y2 || (y === y2 && m <= m2)) && guard++ < 60) {
-    const days = monthDays(m, y), r = calc(m, y), h = r.hours, first = (new Date(y, m-1, 1).getDay() + 6) % 7;
-    let g = ['H','K','Sze','Cs','P','Szo','V'].map(d => `<div class="dw">${d}</div>`).join('') + '<div></div>'.repeat(first);
-    const ev = [];
-    for (const x of days) {
-      const k = dkey(m, x.d, y), hol = HOL.has(k), lab = x.code === 'O' ? '·' : x.code;
-      let sp = '';
-      if (x.hrs && /^(N|É|TN|TÉ)$/.test(x.code)) { const [a, b] = span(x.hrs, x.code.endsWith('É')); sp = (+(b - a).toFixed(1)).toLocaleString('hu-HU') + ' ó'; }
-      else if (+x.plus) sp = '+' + x.plus + ' ó';
-      g += `<div class="pc k-${x.code}${x.mod ? ' mod' : ''}${hol ? ' hol' : ''}"><span class="n">${x.d}</span><span class="c">${lab}</span>${sp ? `<span class="h">${sp}</span>` : ''}</div>`;
-      if (x.mod) {
-        const nm = c => (CODES.find(z => z[0] === c) || [c, c])[1].toLowerCase();
-        const parts = [];
-        if (x.code !== x.base) parts.push(`${nm(x.code)} (beosztás: ${nm(x.base)})`);
-        if (x.hrs) parts.push('idő: ' + esc(x.hrs));
-        if (+x.plus) parts.push('+' + x.plus + ' óra túlóra');
-        ev.push(`<li><b>${x.d}.</b> ${parts.join(', ')}</li>`);
-      }
-      if (hol && /^(N|É|TN|TÉ)$/.test(x.code)) ev.push(`<li><b>${x.d}.</b> munka ünnepnapon</li>`);
-    }
-    const z = szab(y);
-    const rows = [['Havibéres alapbér', r.alap], ['Fizetett szabadság', r.szab], ['Betegszabadság', r.beteg], ['Rendkívüli munkavégzés', r.rendk + r.tulpih + r.tul], ['Délutáni pótlék', r.du], ['Éjszakai pótlék', r.ej], ['Folytonos pótlék', r.foly], ['Ünnepnapi pótlék', r.unnep], ['Nyugdíjpénztár (munkáltatói)', r.nyp], ['Teljesítménybér', r.jut], ['Kereten felüli túlóra', r.keret], ['Szabadságpénz', r.szp], ['Hiányzásmentes jutalom', r.hmj], ['Egyéb bruttó', r.egyb]].filter(x => x[1]);
-    const F = n => Math.round(n).toLocaleString('hu-HU') + ' Ft';
-    const sum = money ? `<div><h3>Bérlap szerint</h3>${rows.map(([a, b]) => `<div class="prw"><span>${a}</span><span>${F(b)}</span></div>`).join('')}<div class="prw t"><span>Bruttó</span><span>${F(r.brutto)}</span></div><div class="prw"><span>Levonások</span><span>${F(r.levon)}</span></div><div class="putal"><span>Várható utalás</span><b>${F(r.utal)}</b></div></div>` :
-      `<div><h3>Órák</h3><div class="prw"><span>Ledolgozandó</span><span>${h.H} óra</span></div><div class="prw"><span>Ledolgozott</span><span>${+(h.J + h.M + h.N).toFixed(2)} óra</span></div><div class="prw"><span>Szabadság</span><span>${h.K} óra</span></div><div class="prw"><span>Beteg</span><span>${h.L} óra</span></div><div class="prw"><span>Túlóra</span><span>${+(h.M + h.N).toFixed(2)} óra</span></div></div>`;
-    out.push(`<section class="pmonth"><div class="ph"><h1>${MON[m-1]} ${y}</h1><div><b>${esc(ME.name)}</b><br>${ME.set.shift} műszak${ld}</div></div>
-      <div class="pgrid">${g}</div>
-      <div class="pcols"><div><h3>Eltérések a beosztástól</h3>${ev.length ? '<ul>' + ev.join('') + '</ul>' : '<p style="margin:0;color:var(--dim)">Nincs – a beosztás szerint.</p>'}</div>${sum}</div>
-      <div class="pstat"><span>Ledolgozandó: <b>${h.H} óra</b></span><span>Ledolgozott: <b>${+(h.J + h.M + h.N).toFixed(2)} óra</b></span><span>Szabadság ebben a hónapban: <b>${h.K} óra (${nap(h.K)} nap)</b></span>${z.total ? `<span>Éves szabadságból maradt: <b>${(+z.left.toFixed(2)).toLocaleString('hu-HU')} óra (${nap(z.left)} nap)</b></span>` : ''}</div>
-      <div class="pfoot"><span>N nappal 06–18 · É éjszaka 18–06 · SZ szabadság · B beteg · TN/TÉ túlóra pihenőnapon · pötty: módosított nap</span><span>BÉR//KALK ${esc($('ver').textContent)} · ${new Date().toLocaleDateString('hu-HU')}</span></div></section>`);
-    if (++m > 12) { m = 1; y++; }
-  }
-  return out.join('');
-}
-window.__printDone = ok => flash(ok ? 'PDF elmentve' : 'A PDF mentése megszakadt');
-$('pr-go').onclick = async () => {
-  let y1 = +$('pr-y1').value, m1 = +$('pr-m1').value, y2 = +$('pr-y2').value, m2 = +$('pr-m2').value;
-  if (y2 * 12 + m2 < y1 * 12 + m1) { [y1, m1, y2, m2] = [y2, m2, y1, m1]; }
-  if ((y2 * 12 + m2) - (y1 * 12 + m1) > 59) { flash('Legfeljebb 60 hónap'); return; }
-  $('printarea').innerHTML = buildReport(y1, m1, y2, m2, $('pr-money').checked);
-  const nm = `berkalkulator-${ME.name.replace(/[^\p{L}\p{N}]+/gu, '_')}-${y1}-${String(m1).padStart(2,'0')}` + (y1 * 12 + m1 === y2 * 12 + m2 ? '' : `_${y2}-${String(m2).padStart(2,'0')}`);
-  await new Promise(r => setTimeout(r, 150));
-  try {
-    if (window.desktopFile && desktopFile.printPdf) { window.__printDone(await desktopFile.printPdf(nm + '.pdf')); return; }
-    if (window.AndroidFile && AndroidFile.print) { AndroidFile.print(nm); return; }
-    window.print();
-  } catch (e) { flash('Nem sikerült a PDF'); }
-};
-{ const v = $('ver'); if (!/\d/.test(v.textContent)) v.textContent = 'fejlesztői változat'; }
-renderAll();
 };
 $('who').addEventListener('click', () => tab('set'));
 $('l-on').addEventListener('change', e => { st.leaders.on = e.target.checked; save(); renderNow(); renderSet(); });
@@ -941,49 +859,50 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden) rend
   for (const id of ['pr-y1','pr-y2']) $(id).innerHTML = yo;
 }
 function prDefaults() { for (const [m, y] of [['pr-m1','pr-y1'],['pr-m2','pr-y2']]) { $(m).value = st.cur; $(y).value = st.year; } }
-function buildReport(y1, m1, y2, m2, money) {
-  const out = []; let y = y1, m = m1, guard = 0;
+function buildReport(y1, m1, y2, m2) {
+  const months = []; let y = y1, m = m1;
+  while (y < y2 || (y === y2 && m <= m2)) { months.push([y, m]); if (++m > 12) { m = 1; y++; } }
+  const n = months.length, cols = n === 1 ? 1 : n <= 4 ? 2 : 3, rows = Math.ceil(n / cols);
+  // méretek mm-ben: 297 mm lap – 20 mm margó – fejléc ~14 – összesítő+lábléc ~26 => ~237 mm a naptáraknak
+  const cw = (190 - (cols - 1) * 6) / cols / 7, tf = cols === 1 ? 9 : cols === 2 ? 5 : 4.2, df = cols === 1 ? 4.5 : cols === 2 ? 3 : 2.5, ntf = cols === 1 ? 3.6 : 2.4;
+  const head = tf * 1.15 + 1 + df * 1.2 + .7 + ntf * 2.6 + 1, ch = Math.max(4, Math.min(cw * .8, ((235 - (rows - 1) * 4) / rows - head) / 6 - .7));
+  const cf = Math.min(ch * .5, cw * .45), nf = Math.max(1.5, Math.min(ch * .28, 3.2));
   const ld = st.leaders && st.leaders.on && st.leaders[ME.set.shift] ? ' · vezető: ' + esc(st.leaders[ME.set.shift]) : '';
-  while ((y < y2 || (y === y2 && m <= m2)) && guard++ < 60) {
-    const days = monthDays(m, y), r = calc(m, y), h = r.hours, first = (new Date(y, m-1, 1).getDay() + 6) % 7;
-    let g = ['H','K','Sze','Cs','P','Szo','V'].map(d => `<div class="dw">${d}</div>`).join('') + '<div></div>'.repeat(first);
-    const ev = [];
+  const tot = {H: 0, W: 0, K: 0, L: 0, T: 0};
+  const blocks = months.map(([y, m]) => {
+    const days = monthDays(m, y), h = calc(m, y).hours, first = (new Date(y, m-1, 1).getDay() + 6) % 7;
+    tot.H += h.H; tot.W += h.J + h.M + h.N; tot.K += h.K; tot.L += h.L; tot.T += h.M + h.N;
+    let g = ['H','K','Sz','Cs','P','Sz','V'].map(d => `<div class="dw">${d}</div>`).join('') + '<div></div>'.repeat(first);
+    const grp = {};
     for (const x of days) {
       const k = dkey(m, x.d, y), hol = HOL.has(k), lab = x.code === 'O' ? '·' : x.code;
       let sp = '';
-      if (x.hrs && /^(N|É|TN|TÉ)$/.test(x.code)) { const [a, b] = span(x.hrs, x.code.endsWith('É')); sp = (+(b - a).toFixed(1)).toLocaleString('hu-HU') + ' ó'; }
-      else if (+x.plus) sp = '+' + x.plus + ' ó';
+      if (x.hrs && /^(N|É|TN|TÉ)$/.test(x.code)) { const [a, b] = span(x.hrs, x.code.endsWith('É')); sp = (+(b - a).toFixed(1)).toLocaleString('hu-HU'); }
+      else if (+x.plus) sp = '+' + x.plus;
       g += `<div class="pc k-${x.code}${x.mod ? ' mod' : ''}${hol ? ' hol' : ''}"><span class="n">${x.d}</span><span class="c">${lab}</span>${sp ? `<span class="h">${sp}</span>` : ''}</div>`;
       if (x.mod) {
-        const nm = c => (CODES.find(z => z[0] === c) || [c, c])[1].toLowerCase();
-        const parts = [];
-        if (x.code !== x.base) parts.push(`${nm(x.code)} (beosztás: ${nm(x.base)})`);
-        if (x.hrs) parts.push('idő: ' + esc(x.hrs));
-        if (+x.plus) parts.push('+' + x.plus + ' óra túlóra');
-        ev.push(`<li><b>${x.d}.</b> ${parts.join(', ')}</li>`);
+        if (x.code !== x.base) (grp[x.code] = grp[x.code] || []).push(x.d);
+        if (x.hrs) (grp['idő'] = grp['idő'] || []).push(x.d + '. ' + esc(x.hrs));
+        if (+x.plus) (grp['+túlóra'] = grp['+túlóra'] || []).push(x.d + '. ' + x.plus + ' ó');
       }
-      if (hol && /^(N|É|TN|TÉ)$/.test(x.code)) ev.push(`<li><b>${x.d}.</b> munka ünnepnapon</li>`);
     }
-    const z = szab(y);
-    const rows = [['Havibéres alapbér', r.alap], ['Fizetett szabadság', r.szab], ['Betegszabadság', r.beteg], ['Rendkívüli munkavégzés', r.rendk + r.tulpih + r.tul], ['Délutáni pótlék', r.du], ['Éjszakai pótlék', r.ej], ['Folytonos pótlék', r.foly], ['Ünnepnapi pótlék', r.unnep], ['Nyugdíjpénztár (munkáltatói)', r.nyp], ['Teljesítménybér', r.jut], ['Kereten felüli túlóra', r.keret], ['Szabadságpénz', r.szp], ['Hiányzásmentes jutalom', r.hmj], ['Egyéb bruttó', r.egyb]].filter(x => x[1]);
-    const F = n => Math.round(n).toLocaleString('hu-HU') + ' Ft';
-    const sum = money ? `<div><h3>Bérlap szerint</h3>${rows.map(([a, b]) => `<div class="prw"><span>${a}</span><span>${F(b)}</span></div>`).join('')}<div class="prw t"><span>Bruttó</span><span>${F(r.brutto)}</span></div><div class="prw"><span>Levonások</span><span>${F(r.levon)}</span></div><div class="putal"><span>Várható utalás</span><b>${F(r.utal)}</b></div></div>` :
-      `<div><h3>Órák</h3><div class="prw"><span>Ledolgozandó</span><span>${h.H} óra</span></div><div class="prw"><span>Ledolgozott</span><span>${+(h.J + h.M + h.N).toFixed(2)} óra</span></div><div class="prw"><span>Szabadság</span><span>${h.K} óra</span></div><div class="prw"><span>Beteg</span><span>${h.L} óra</span></div><div class="prw"><span>Túlóra</span><span>${+(h.M + h.N).toFixed(2)} óra</span></div></div>`;
-    out.push(`<section class="pmonth"><div class="ph"><h1>${MON[m-1]} ${y}</h1><div><b>${esc(ME.name)}</b><br>${ME.set.shift} műszak${ld}</div></div>
-      <div class="pgrid">${g}</div>
-      <div class="pcols"><div><h3>Eltérések a beosztástól</h3>${ev.length ? '<ul>' + ev.join('') + '</ul>' : '<p style="margin:0;color:var(--dim)">Nincs – a beosztás szerint.</p>'}</div>${sum}</div>
-      <div class="pstat"><span>Ledolgozandó: <b>${h.H} óra</b></span><span>Ledolgozott: <b>${+(h.J + h.M + h.N).toFixed(2)} óra</b></span><span>Szabadság ebben a hónapban: <b>${h.K} óra (${nap(h.K)} nap)</b></span>${z.total ? `<span>Éves szabadságból maradt: <b>${(+z.left.toFixed(2)).toLocaleString('hu-HU')} óra (${nap(z.left)} nap)</b></span>` : ''}</div>
-      <div class="pfoot"><span>N nappal 06–18 · É éjszaka 18–06 · SZ szabadság · B beteg · TN/TÉ túlóra pihenőnapon · pötty: módosított nap</span><span>BÉR//KALK ${esc($('ver').textContent)} · ${new Date().toLocaleDateString('hu-HU')}</span></div></section>`);
-    if (++m > 12) { m = 1; y++; }
-  }
-  return out.join('');
+    const note = Object.entries(grp).map(([k, v]) => `<b>${k}:</b> ${v.join(', ')}`).join(' · ');
+    return `<div class="pm"><h2>${MON[m-1]} ${y}</h2><div class="pgrid">${g}</div><div class="pnote">${note}</div></div>`;
+  });
+  const z = szab(y2), r2f = v => (+v.toFixed(2)).toLocaleString('hu-HU');
+  const range = n === 1 ? `${MON[m1-1]} ${y1}` : `${y1}. ${MON[m1-1].toLowerCase()} – ${y2}. ${MON[m2-1].toLowerCase()}`;
+  const box = (a, b) => `<div><span>${a}</span><b>${b}</b></div>`;
+  return `<section class="psheet" style="--cols:${cols};--ch:${ch.toFixed(2)}mm;--tf:${tf}mm;--df:${df}mm;--cf:${cf.toFixed(2)}mm;--nf:${nf.toFixed(2)}mm;--ntf:${ntf}mm"><div class="ph"><h1>${range}</h1><div><b>${esc(ME.name)}</b><br>${ME.set.shift} műszak${ld}</div></div>
+    <div class="pmgrid">${blocks.join('')}</div>
+    <div class="psum">${box('Ledolgozandó', r2f(tot.H) + ' óra')}${box('Ledolgozott', r2f(tot.W) + ' óra')}${box('Szabadság', r2f(tot.K) + ' óra (' + nap(tot.K) + ' nap)')}${tot.L ? box('Betegség', r2f(tot.L) + ' óra') : ''}${tot.T ? box('Túlóra', r2f(tot.T) + ' óra') : ''}${z.total ? box('Szabadság ' + y2 + '-ban maradt', r2f(z.left) + ' óra (' + nap(z.left) + ' nap)') : ''}</div>
+    <div class="pfoot"><span>N nappal 06–18 · É éjszaka 18–06 · SZ szabadság · B beteg · TN/TÉ túlóra pihenőnapon · keretes nap: eltér a beosztástól · szám a sarokban: ledolgozott óra</span><span>BÉR//KALK ${esc($('ver').textContent)} · ${new Date().toLocaleDateString('hu-HU')}</span></div></section>`;
 }
 window.__printDone = ok => flash(ok ? 'PDF elmentve' : 'A PDF mentése megszakadt');
 $('pr-go').onclick = async () => {
   let y1 = +$('pr-y1').value, m1 = +$('pr-m1').value, y2 = +$('pr-y2').value, m2 = +$('pr-m2').value;
   if (y2 * 12 + m2 < y1 * 12 + m1) { [y1, m1, y2, m2] = [y2, m2, y1, m1]; }
-  if ((y2 * 12 + m2) - (y1 * 12 + m1) > 59) { flash('Legfeljebb 60 hónap'); return; }
-  $('printarea').innerHTML = buildReport(y1, m1, y2, m2, $('pr-money').checked);
+  if ((y2 * 12 + m2) - (y1 * 12 + m1) > 11) { flash('Egy lapra legfeljebb 12 hónap fér'); return; }
+  $('printarea').innerHTML = buildReport(y1, m1, y2, m2);
   const nm = `berkalkulator-${ME.name.replace(/[^\p{L}\p{N}]+/gu, '_')}-${y1}-${String(m1).padStart(2,'0')}` + (y1 * 12 + m1 === y2 * 12 + m2 ? '' : `_${y2}-${String(m2).padStart(2,'0')}`);
   await new Promise(r => setTimeout(r, 150));
   try {

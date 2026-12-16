@@ -113,7 +113,7 @@ A fájl telefonról gépre és gépről telefonra is átvihető.
 A **Beállítás → Vezető beállítók** résznél bepipálhatod, hogy a műszakok mellett a vezető beállító neve is látszódjon, és beírhatod a négy nevet. A nevek a „most dolgozik” sávban és a napra koppintva jelennek meg, és a mentésfájlba is bekerülnek.
 
 ### Nyomtatás / PDF
-A **Beállítás → Nyomtatás / PDF** résznél kiválasztod a kezdő és a záró hónapot (évhatáron át is), és PDF készül a kiválasztott témában. Minden hónap egy oldal: naptár a beosztással, szabadsággal, túlórával, rövidebb napokkal, az eltérések listája, a szabadság-keret, és ha bepipálod, a bérlap szerinti összegek. Gépen mentésablak nyílik; telefonon a nyomtatás ablakban válaszd a „Mentés PDF-ként” lehetőséget.
+A **Beállítás → Nyomtatás / PDF** résznél kiválasztod a kezdő és a záró hónapot (legfeljebb 12 hónap, évhatáron át is), és a teljes időszak **egyetlen A4-es lapra** kerül a kiválasztott témában: havi naptárak a beosztással, szabadsággal, túlórával, rövidebb napokkal, az eltérések felsorolása, alul az órák összesítése és a szabadság-keret. **Bérösszeg nem kerül a PDF-be.** Gépen mentésablak nyílik; telefonon a nyomtatás ablakban válaszd a „Mentés PDF-ként” lehetőséget.
 
 ### Témák
 A **Beállítás → Megjelenés** résznél: Cyberpunk, Iroda, Windows 11, Windows 95, Terminál, Pasztell, GNOME Adwaita (világos és sötét), KDE Breeze Dark, Catppuccin Mocha és Latte, Nord, Dracula, Gruvbox, Arch Linux.
