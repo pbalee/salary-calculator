@@ -104,8 +104,8 @@ Az **Év** fül az egész év utalásait mutatja.
 A **Beállítás → Személyek és adatfájl** résznél:
 
 - **+ Új személy:** több ember adatai is vezethetők egy appban. A névre koppintva váltasz közöttük.
-- **Mentés fájlba:** az összes személyt egy `.json` fájlba menti.
-- **Megnyitás fájlból:** betölt egy ilyen fájlt. Utána kiválaszthatod, kiket veszel át.
+- **Mentés fájlba:** az összes személyt, a vezető beállítók neveit és a témát egy `.json` fájlba menti.
+- **Megnyitás fájlból:** betölt egy ilyen fájlt. Utána kiválaszthatod, kiket veszel át, és hogy a beállításokat (vezető beállítók nevei, téma) is átvegye-e. Az azonos nevű személyt felismeri és felülírja, így nem lesz kétszer ugyanaz a név.
 
 A fájl telefonról gépre és gépről telefonra is átvihető.
 

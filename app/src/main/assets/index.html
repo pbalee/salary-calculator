@@ -351,6 +351,7 @@ button,input,select{font:inherit;color:inherit}button{cursor:pointer;border:0;ba
   <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="imptitle">
     <h3 id="imptitle">Adatfájl betöltése</h3><div class="sub">Kiket töltsön be a fájlból?</div>
     <div id="implist"></div>
+    <label class="impp" id="impsetrow"><input type="checkbox" id="impset" checked><span><b>Beállítások is</b><small>Vezető beállítók nevei és a téma a fájlból</small></span></label>
     <div class="done"><button class="rs" id="impno">Mégse</button><button class="ok" id="impok">Betöltés</button></div>
   </div>
 </div>
@@ -794,7 +795,7 @@ $('pprev').onclick = () => stepPerson(-1); $('pnext').onclick = () => stepPerson
 
 // ---- adatfájl mentése / megnyitása ----
 function fileName() { const d = new Date(); return `berkalkulator-adatok-${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}.json`; }
-function exportText() { return JSON.stringify({app: 'berkalkulator', v: 2, mentve: new Date().toISOString(), people: st.people, leaders: st.leaders}, null, 1); }
+function exportText() { return JSON.stringify({app: 'berkalkulator', v: 2, mentve: new Date().toISOString(), people: st.people, leaders: st.leaders, skin: st.skin}, null, 1); }
 window.__fileSaved = ok => flash(ok ? 'Fájl elmentve' : 'A mentés megszakadt');
 $('fsave').onclick = async () => {
   const name = fileName(), text = exportText();
@@ -804,13 +805,21 @@ $('fsave').onclick = async () => {
     const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], {type: 'application/json'})); a.download = name; document.body.appendChild(a); a.click(); a.remove(); flash('Fájl elmentve');
   } catch (e) { flash('Nem sikerült menteni'); }
 };
-let incoming = [], incomingLeaders = null;
+let incoming = [], incomingLeaders = null, incomingSkin = null;
+const norm = x => String(x || '').trim().toLocaleLowerCase('hu');
+const blankMe = p => p.name === 'Én' && !Object.keys(p.days).length && !Object.keys(p.months).length;
+const findP = p => st.people.findIndex(q => q.id === p.id || norm(q.name) === norm(p.name));
 window.__fileOpened = text => {
   if (text == null) return;
   let o; try { o = JSON.parse(text); } catch (e) { flash('Ez nem Bérkalkulátor adatfájl'); return; }
-  incoming = peopleOf(o); incomingLeaders = o && o.leaders;
+  incomingLeaders = o && o.leaders; incomingSkin = o && o.skin;
+  // a fájlon belüli azonos nevűekből a legtöbb adatot tartalmazót tartja meg
+  const by = new Map();
+  for (const p of peopleOf(o)) { const k = norm(p.name), q = by.get(k); if (!q || Object.keys(p.days).length >= Object.keys(q.days).length) by.set(k, p); }
+  incoming = [...by.values()];
   if (!incoming.length) { flash('A fájlban nincs személy'); return; }
-  $('implist').innerHTML = incoming.map((p, i) => { const ex = st.people.some(q => q.id === p.id); return `<label class="impp"><input type="checkbox" data-ii="${i}" checked><span><b>${esc(p.name)}</b> · ${esc(p.set.shift)} műszak<small>${ex ? 'Már szerepel – a fájlban lévő változatra cseréli' : 'Új személy – hozzáadja'}</small></span></label>`; }).join('');
+  $('implist').innerHTML = incoming.map((p, i) => { const ex = findP(p) >= 0 && !blankMe(st.people[findP(p)]); return `<label class="impp"><input type="checkbox" data-ii="${i}" checked><span><b>${esc(p.name)}</b> · ${esc(p.set.shift)} műszak<small>${ex ? 'Már szerepel (azonos név) – a fájlban lévőre cseréli' : 'Új személy – hozzáadja'}</small></span></label>`; }).join('');
+  $('impsetrow').hidden = !(incomingLeaders || incomingSkin);
   $('imp').hidden = false;
 };
 $('fopen').onclick = async () => {
@@ -824,10 +833,17 @@ $('fpick').addEventListener('change', e => { const f = e.target.files[0]; if (!f
 $('impok').onclick = () => {
   let n = 0;
   for (const c of document.querySelectorAll('#implist input:checked')) {
-    const p = incoming[+c.dataset.ii], i = st.people.findIndex(q => q.id === p.id);
-    if (i >= 0) st.people[i] = p; else st.people.push(p); n++;
+    const p = incoming[+c.dataset.ii], i = findP(p);
+    if (i >= 0) { if (st.active === st.people[i].id) st.active = p.id; st.people[i] = p; } else st.people.push(p); n++;
   }
-  if (incomingLeaders && !['A','B','C','D'].some(k => st.leaders[k])) st.leaders = Object.assign({on: false, A: '', B: '', C: '', D: ''}, incomingLeaders);
+  // azonos nevű ismétlődések és az üres kezdő „Én” eltávolítása
+  const seen = new Set();
+  st.people = st.people.filter(p => { const k = norm(p.name); if (seen.has(k)) return false; seen.add(k); return true; });
+  if (st.people.length > 1) st.people = st.people.filter(p => !blankMe(p));
+  if (!$('impsetrow').hidden && $('impset').checked) {
+    if (incomingLeaders) st.leaders = Object.assign({on: false, A: '', B: '', C: '', D: ''}, incomingLeaders);
+    if (incomingSkin && SKINS.some(x => x[0] === incomingSkin)) st.skin = incomingSkin;
+  }
   $('imp').hidden = true; incoming = []; sync(); save(); renderAll(); flash(n + ' személy betöltve');
 };
 $('impno').onclick = () => { $('imp').hidden = true; incoming = []; };
