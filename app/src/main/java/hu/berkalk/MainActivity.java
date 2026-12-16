@@ -5,6 +5,8 @@ import android.content.Intent;
 import android.graphics.Color;
 import android.net.Uri;
 import android.os.Bundle;
+import android.print.PrintAttributes;
+import android.print.PrintManager;
 import android.view.View;
 import android.webkit.JavascriptInterface;
 import android.webkit.WebSettings;
@@ -70,6 +72,20 @@ public class MainActivity extends Activity {
                 i.setType("application/json");
                 i.putExtra(Intent.EXTRA_TITLE, name);
                 try { startActivityForResult(i, REQ_SAVE); } catch (Exception e) { js("window.__fileSaved(false)"); }
+            });
+        }
+
+        @JavascriptInterface
+        public void print(final String name) {
+            runOnUiThread(() -> {
+                try {
+                    PrintManager pm = (PrintManager) getSystemService(PRINT_SERVICE);
+                    PrintAttributes attrs = new PrintAttributes.Builder()
+                        .setMediaSize(PrintAttributes.MediaSize.ISO_A4)
+                        .setMinMargins(PrintAttributes.Margins.NO_MARGINS)
+                        .build();
+                    pm.print(name, web.createPrintDocumentAdapter(name), attrs);
+                } catch (Exception e) { js("window.__printDone(false)"); }
             });
         }
 

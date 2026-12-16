@@ -211,6 +211,7 @@ button,input,select{font:inherit;color:inherit}button{cursor:pointer;border:0;ba
 .sk .pv i{position:absolute;left:10px;right:10px;bottom:10px;display:flex;gap:4px}
 .sk .pv i u{flex:1;height:14px;text-decoration:none}
 .sk>span{display:block;padding:8px 10px;font-size:14px;font-weight:600;color:var(--ink);font-family:var(--bd)}
+.prow select{width:100%;height:46px;padding:0 10px;font-size:16px;background:var(--fbg);color:var(--ink);border:1px solid var(--line);border-bottom:2px solid var(--c1);border-radius:var(--rad)}
 .chk{display:flex;gap:12px;align-items:center;min-height:44px;margin-bottom:8px;font-size:15px;cursor:pointer}
 .chk input{width:22px;height:22px;accent-color:var(--c1);flex:none}
 .people{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px;margin-bottom:10px}
@@ -280,6 +281,13 @@ button,input,select{font:inherit;color:inherit}button{cursor:pointer;border:0;ba
     <table class="paytbl"><thead><tr><th>Hónap</th><th>Teljes. bér %</th><th>Keret túlóra</th><th>Szab. pénz</th><th>Hiányzás­mentes</th></tr></thead><tbody id="paybody"></tbody></table>
   </div></details>
   <details class="card"><summary>Pótlékok és adók</summary><div class="rows" id="adv"></div></details>
+  <div class="card"><h2>Nyomtatás / PDF</h2><div class="rows">
+    <div class="fld"><label>Ettől</label><div class="prow"><select id="pr-m1"></select><select id="pr-y1"></select></div></div>
+    <div class="fld"><label>Eddig</label><div class="prow"><select id="pr-m2"></select><select id="pr-y2"></select></div></div>
+    <label class="chk"><input type="checkbox" id="pr-money" checked> <span>Bérösszegek is (bérlap szerinti tételek, utalás)</span></label>
+    <button class="pbtn hi" id="pr-go" style="width:100%">PDF készítése</button>
+    <p class="hint">Minden hónap egy oldal, a kiválasztott témában: beosztás, szabadság, túlóra, rövidebb napok, az eltérések listája és a szabadság-keret. Telefonon a nyomtatás ablakban válaszd a „Mentés PDF-ként” lehetőséget.</p>
+  </div></div>
   <p class="save" id="saved"></p>
   <button class="btn" id="reset">Személy adatainak törlése (alapra)</button>
   <p class="hint">A számítás három valódi bérlapon ellenőrizve (2026. júl., aug., nov.). A 2026-os beosztás a 2027-es 28 napos ciklusából visszaszámolt – műszakcserét a napra koppintva írj át. Családi kedvezmény/gyermek: 1 gyerek 133 330, 2 gyerek 266 660, 3+ gyerek 440 000 Ft adóalap (2026-tól, 2027-ben változatlan). Nem számol táppénzt (16. naptól) és béremelést – az alapbért írd át, ha változik.</p>
@@ -372,6 +380,45 @@ button,input,select{font:inherit;color:inherit}button{cursor:pointer;border:0;ba
   .sheet{border-radius:calc(var(--rad)*1.5);border:1px solid var(--line);border-top:2px solid var(--c2)}
 }
 @media (min-width:900px) and (min-height:760px){ #v-month>details#bd{display:block} }
+</style>
+<div id="printarea"></div>
+<style>
+#printarea{display:none}
+.pmonth{padding:12mm 12mm 10mm;color:var(--ink);font:10.5pt/1.35 var(--bd);break-after:page;page-break-after:always}
+.pmonth:last-child{break-after:auto;page-break-after:auto}
+.ph{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2px solid var(--c1);padding-bottom:3mm;margin-bottom:4mm}
+.ph h1{margin:0;font:var(--hw) 22pt/1 var(--hd);color:var(--ink);text-transform:var(--tt)}
+.ph div{text-align:right;color:var(--dim);font-size:10pt}
+.ph div b{color:var(--c1)}
+.pgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:1.5mm;margin-bottom:4mm}
+.pgrid .dw{text-align:center;color:var(--dim);font-size:9pt}
+.pgrid .pc{--k:var(--line);position:relative;height:17mm;border:1px solid color-mix(in srgb,var(--k) 60%,transparent);background:color-mix(in srgb,var(--k) 9%,var(--panel));border-radius:min(var(--rad),6px);display:flex;flex-direction:column;align-items:center;justify-content:center}
+.pgrid .pc .n{position:absolute;top:1mm;left:1.5mm;font-size:8pt;color:var(--dim)}
+.pgrid .pc .c{font:var(--hw) 14pt var(--hd);color:var(--k)}
+.pgrid .pc .h{font-size:8pt;color:var(--c3)}
+.pgrid .pc.k-O{background:var(--panel)}.pgrid .pc.k-O .c{color:var(--dim);opacity:.5}
+.pgrid .pc.k-N{--k:var(--c1)}.pgrid .pc.k-É{--k:var(--c2)}.pgrid .pc.k-SZ{--k:var(--c3)}.pgrid .pc.k-B{--k:var(--or)}.pgrid .pc.k-TN,.pgrid .pc.k-TÉ{--k:var(--gr)}
+.pgrid .pc.hol .n{color:var(--or);font-weight:700}
+.pgrid .pc.mod::after{content:"";position:absolute;top:1.2mm;right:1.2mm;width:1.6mm;height:1.6mm;border-radius:50%;background:var(--c3)}
+.pcols{display:grid;grid-template-columns:1fr 1fr;gap:6mm}
+.pcols h3{margin:0 0 2mm;font:700 11pt var(--hd);color:var(--c1)}
+.pcols ul{margin:0;padding-left:4mm}
+.pcols li{margin:0 0 1mm}
+.prw{display:flex;justify-content:space-between;gap:4mm;border-bottom:1px dashed var(--line);padding:.8mm 0}
+.prw.t{font-weight:700;color:var(--c3);border:0}
+.putal{margin-top:2mm;padding:2mm 3mm;border:1px solid var(--c1);border-radius:min(var(--rad),6px);display:flex;justify-content:space-between;align-items:baseline}
+.putal b{font:var(--hw) 16pt var(--hd);color:var(--c3)}
+.pstat{margin-top:4mm;display:flex;flex-wrap:wrap;gap:2mm 6mm;font-size:9.5pt;color:var(--dim)}
+.pstat b{color:var(--ink)}
+.pfoot{margin-top:5mm;font-size:8pt;color:var(--dim);display:flex;justify-content:space-between}
+@media print{
+  @page{size:A4;margin:0}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  html,body{background:var(--bg)!important;background-image:none!important;padding:0!important;min-height:0}
+  body::after{display:none!important}
+  body>*:not(#printarea){display:none!important}
+  #printarea{display:block!important}
+}
 </style>
 <script>// Ünnepnapok bármely évre (húsvét és pünkösd számítva)
 const _hol = {};
@@ -562,9 +609,9 @@ function applySkin() {
 
 const dkey = (m, d, y = st.year) => y + '-' + String(m).padStart(2,'0') + '-' + String(d).padStart(2,'0');
 const mkey = (m, y = st.year) => y + '-' + m;
-function monthDays(m) {
-  const y = st.year, nd = new Date(y, m, 0).getDate(), out = [];
-  for (let d = 1; d <= nd; d++) { const b = baseCode(ME.set.shift, y, m, d), o = ME.days[dkey(m,d)] || {}; out.push({y, m, d, base:b, code:o.code || b, hrs:o.hrs || '', plus:o.plus || 0, mod: !!(o.code || o.hrs || +o.plus)}); }
+function monthDays(m, y = st.year) {
+  const nd = new Date(y, m, 0).getDate(), out = [];
+  for (let d = 1; d <= nd; d++) { const b = baseCode(ME.set.shift, y, m, d), o = ME.days[dkey(m,d,y)] || {}; out.push({y, m, d, base:b, code:o.code || b, hrs:o.hrs || '', plus:o.plus || 0, mod: !!(o.code || o.hrs || +o.plus)}); }
   return out;
 }
 // beosztás bármely évre: a 2027-es hivatalos beosztás 28 napos ciklusa
@@ -580,7 +627,7 @@ function szab(y = st.year) {
 }
 const nap = h => (+(h / 8).toFixed(2)).toLocaleString('hu-HU');
 function szText(z) { return `<span>Szabadság ${st.year}:</span> <b>${(+z.left.toFixed(2)).toLocaleString('hu-HU')} óra (${nap(z.left)} nap)</b> <span>vehető még ki</span> <small>· keret ${z.total} óra (${nap(z.total)} nap), felhasználva/beírva ${z.used} óra (${nap(z.used)} nap)</small>`; }
-function calc(m) { const mo = ME.months[mkey(m)] || {}; const set = +mo.alap > 0 ? Object.assign({}, ME.set, {alap: +mo.alap}) : ME.set; return calcMonth(m, monthDays(m), set, {td: mo.td, egyb: mo.egyb, egyl: mo.egyl, keretora: mo.ko === undefined || mo.ko === '' ? null : +mo.ko}, (DATA.D[st.year] || {})[ME.set.shift] || ZERO12); }
+function calc(m, y = st.year) { const mo = ME.months[mkey(m, y)] || {}; const set = +mo.alap > 0 ? Object.assign({}, ME.set, {alap: +mo.alap}) : ME.set; return calcMonth(m, monthDays(m, y), set, {td: mo.td, egyb: mo.egyb, egyl: mo.egyl, keretora: mo.ko === undefined || mo.ko === '' ? null : +mo.ko}, (DATA.D[y] || {})[ME.set.shift] || ZERO12); }
 
 function renderMonth() {
   const m = st.cur, r = calc(m), h = r.hours;
@@ -649,7 +696,7 @@ function renderSet() {
   $('kedvinfo').textContent = ka ? `Adóalap-csökkentés: ${fp(ka)}/hó, ez kb. ${fp(+ME.set.kedv > 0 ? Math.round(ka * 0.15) : Math.min(5, +ME.set.kids) * [0,20000,40000,66000][Math.min(3, +ME.set.kids)])} több nettó havonta.${+ME.set.kedv > 0 ? ' (egyéni összeg)' : ''}` : 'Nincs családi kedvezmény.';
   for (const b of document.querySelectorAll('#skins .sk')) b.setAttribute('aria-pressed', b.dataset.skin === (st.skin || 'cyber'));
 }
-function renderAll() { applySkin(); renderNow(); renderMonth(); renderYear(); renderSet(); }
+function renderAll() { applySkin(); renderNow(); renderMonth(); if (!renderAll.pr) { renderAll.pr = 1; prDefaults(); } renderYear(); renderSet(); }
 
 const num = v => { const t = String(v).replace(/\s/g,'').replace(',', '.'); return t === '' ? '' : (isNaN(+t) ? '' : +t); };
 document.addEventListener('input', e => {
@@ -761,6 +808,64 @@ function renderNow() {
 }
 setInterval(renderNow, 30000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) renderNow(); });
+// ---- nyomtatás / PDF ----
+{
+  const mo = MON.map((n, i) => `<option value="${i+1}">${n}</option>`).join(''), yo = Array.from({length: 41}, (_, i) => `<option>${2020 + i}</option>`).join('');
+  for (const id of ['pr-m1','pr-m2']) $(id).innerHTML = mo;
+  for (const id of ['pr-y1','pr-y2']) $(id).innerHTML = yo;
+}
+function prDefaults() { for (const [m, y] of [['pr-m1','pr-y1'],['pr-m2','pr-y2']]) { $(m).value = st.cur; $(y).value = st.year; } }
+function buildReport(y1, m1, y2, m2, money) {
+  const out = []; let y = y1, m = m1, guard = 0;
+  const ld = st.leaders && st.leaders.on && st.leaders[ME.set.shift] ? ' · vezető: ' + esc(st.leaders[ME.set.shift]) : '';
+  while ((y < y2 || (y === y2 && m <= m2)) && guard++ < 60) {
+    const days = monthDays(m, y), r = calc(m, y), h = r.hours, first = (new Date(y, m-1, 1).getDay() + 6) % 7;
+    let g = ['H','K','Sze','Cs','P','Szo','V'].map(d => `<div class="dw">${d}</div>`).join('') + '<div></div>'.repeat(first);
+    const ev = [];
+    for (const x of days) {
+      const k = dkey(m, x.d, y), hol = HOL.has(k), lab = x.code === 'O' ? '·' : x.code;
+      let sp = '';
+      if (x.hrs && /^(N|É|TN|TÉ)$/.test(x.code)) { const [a, b] = span(x.hrs, x.code.endsWith('É')); sp = (+(b - a).toFixed(1)).toLocaleString('hu-HU') + ' ó'; }
+      else if (+x.plus) sp = '+' + x.plus + ' ó';
+      g += `<div class="pc k-${x.code}${x.mod ? ' mod' : ''}${hol ? ' hol' : ''}"><span class="n">${x.d}</span><span class="c">${lab}</span>${sp ? `<span class="h">${sp}</span>` : ''}</div>`;
+      if (x.mod) {
+        const nm = c => (CODES.find(z => z[0] === c) || [c, c])[1].toLowerCase();
+        const parts = [];
+        if (x.code !== x.base) parts.push(`${nm(x.code)} (beosztás: ${nm(x.base)})`);
+        if (x.hrs) parts.push('idő: ' + esc(x.hrs));
+        if (+x.plus) parts.push('+' + x.plus + ' óra túlóra');
+        ev.push(`<li><b>${x.d}.</b> ${parts.join(', ')}</li>`);
+      }
+      if (hol && /^(N|É|TN|TÉ)$/.test(x.code)) ev.push(`<li><b>${x.d}.</b> munka ünnepnapon</li>`);
+    }
+    const z = szab(y);
+    const rows = [['Havibéres alapbér', r.alap], ['Fizetett szabadság', r.szab], ['Betegszabadság', r.beteg], ['Rendkívüli munkavégzés', r.rendk + r.tulpih + r.tul], ['Délutáni pótlék', r.du], ['Éjszakai pótlék', r.ej], ['Folytonos pótlék', r.foly], ['Ünnepnapi pótlék', r.unnep], ['Nyugdíjpénztár (munkáltatói)', r.nyp], ['Teljesítménybér', r.jut], ['Kereten felüli túlóra', r.keret], ['Szabadságpénz', r.szp], ['Hiányzásmentes jutalom', r.hmj], ['Egyéb bruttó', r.egyb]].filter(x => x[1]);
+    const F = n => Math.round(n).toLocaleString('hu-HU') + ' Ft';
+    const sum = money ? `<div><h3>Bérlap szerint</h3>${rows.map(([a, b]) => `<div class="prw"><span>${a}</span><span>${F(b)}</span></div>`).join('')}<div class="prw t"><span>Bruttó</span><span>${F(r.brutto)}</span></div><div class="prw"><span>Levonások</span><span>${F(r.levon)}</span></div><div class="putal"><span>Várható utalás</span><b>${F(r.utal)}</b></div></div>` :
+      `<div><h3>Órák</h3><div class="prw"><span>Ledolgozandó</span><span>${h.H} óra</span></div><div class="prw"><span>Ledolgozott</span><span>${+(h.J + h.M + h.N).toFixed(2)} óra</span></div><div class="prw"><span>Szabadság</span><span>${h.K} óra</span></div><div class="prw"><span>Beteg</span><span>${h.L} óra</span></div><div class="prw"><span>Túlóra</span><span>${+(h.M + h.N).toFixed(2)} óra</span></div></div>`;
+    out.push(`<section class="pmonth"><div class="ph"><h1>${MON[m-1]} ${y}</h1><div><b>${esc(ME.name)}</b><br>${ME.set.shift} műszak${ld}</div></div>
+      <div class="pgrid">${g}</div>
+      <div class="pcols"><div><h3>Eltérések a beosztástól</h3>${ev.length ? '<ul>' + ev.join('') + '</ul>' : '<p style="margin:0;color:var(--dim)">Nincs – a beosztás szerint.</p>'}</div>${sum}</div>
+      <div class="pstat"><span>Ledolgozandó: <b>${h.H} óra</b></span><span>Ledolgozott: <b>${+(h.J + h.M + h.N).toFixed(2)} óra</b></span><span>Szabadság ebben a hónapban: <b>${h.K} óra (${nap(h.K)} nap)</b></span>${z.total ? `<span>Éves szabadságból maradt: <b>${(+z.left.toFixed(2)).toLocaleString('hu-HU')} óra (${nap(z.left)} nap)</b></span>` : ''}</div>
+      <div class="pfoot"><span>N nappal 06–18 · É éjszaka 18–06 · SZ szabadság · B beteg · TN/TÉ túlóra pihenőnapon · pötty: módosított nap</span><span>BÉR//KALK ${esc($('ver').textContent)} · ${new Date().toLocaleDateString('hu-HU')}</span></div></section>`);
+    if (++m > 12) { m = 1; y++; }
+  }
+  return out.join('');
+}
+window.__printDone = ok => flash(ok ? 'PDF elmentve' : 'A PDF mentése megszakadt');
+$('pr-go').onclick = async () => {
+  let y1 = +$('pr-y1').value, m1 = +$('pr-m1').value, y2 = +$('pr-y2').value, m2 = +$('pr-m2').value;
+  if (y2 * 12 + m2 < y1 * 12 + m1) { [y1, m1, y2, m2] = [y2, m2, y1, m1]; }
+  if ((y2 * 12 + m2) - (y1 * 12 + m1) > 59) { flash('Legfeljebb 60 hónap'); return; }
+  $('printarea').innerHTML = buildReport(y1, m1, y2, m2, $('pr-money').checked);
+  const nm = `berkalkulator-${ME.name.replace(/[^\p{L}\p{N}]+/gu, '_')}-${y1}-${String(m1).padStart(2,'0')}` + (y1 * 12 + m1 === y2 * 12 + m2 ? '' : `_${y2}-${String(m2).padStart(2,'0')}`);
+  await new Promise(r => setTimeout(r, 150));
+  try {
+    if (window.desktopFile && desktopFile.printPdf) { window.__printDone(await desktopFile.printPdf(nm + '.pdf')); return; }
+    if (window.AndroidFile && AndroidFile.print) { AndroidFile.print(nm); return; }
+    window.print();
+  } catch (e) { flash('Nem sikerült a PDF'); }
+};
 { const v = $('ver'); if (!/\d/.test(v.textContent)) v.textContent = 'fejlesztői változat'; }
 renderAll();
 };
@@ -829,6 +934,64 @@ function renderNow() {
 }
 setInterval(renderNow, 30000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) renderNow(); });
+// ---- nyomtatás / PDF ----
+{
+  const mo = MON.map((n, i) => `<option value="${i+1}">${n}</option>`).join(''), yo = Array.from({length: 41}, (_, i) => `<option>${2020 + i}</option>`).join('');
+  for (const id of ['pr-m1','pr-m2']) $(id).innerHTML = mo;
+  for (const id of ['pr-y1','pr-y2']) $(id).innerHTML = yo;
+}
+function prDefaults() { for (const [m, y] of [['pr-m1','pr-y1'],['pr-m2','pr-y2']]) { $(m).value = st.cur; $(y).value = st.year; } }
+function buildReport(y1, m1, y2, m2, money) {
+  const out = []; let y = y1, m = m1, guard = 0;
+  const ld = st.leaders && st.leaders.on && st.leaders[ME.set.shift] ? ' · vezető: ' + esc(st.leaders[ME.set.shift]) : '';
+  while ((y < y2 || (y === y2 && m <= m2)) && guard++ < 60) {
+    const days = monthDays(m, y), r = calc(m, y), h = r.hours, first = (new Date(y, m-1, 1).getDay() + 6) % 7;
+    let g = ['H','K','Sze','Cs','P','Szo','V'].map(d => `<div class="dw">${d}</div>`).join('') + '<div></div>'.repeat(first);
+    const ev = [];
+    for (const x of days) {
+      const k = dkey(m, x.d, y), hol = HOL.has(k), lab = x.code === 'O' ? '·' : x.code;
+      let sp = '';
+      if (x.hrs && /^(N|É|TN|TÉ)$/.test(x.code)) { const [a, b] = span(x.hrs, x.code.endsWith('É')); sp = (+(b - a).toFixed(1)).toLocaleString('hu-HU') + ' ó'; }
+      else if (+x.plus) sp = '+' + x.plus + ' ó';
+      g += `<div class="pc k-${x.code}${x.mod ? ' mod' : ''}${hol ? ' hol' : ''}"><span class="n">${x.d}</span><span class="c">${lab}</span>${sp ? `<span class="h">${sp}</span>` : ''}</div>`;
+      if (x.mod) {
+        const nm = c => (CODES.find(z => z[0] === c) || [c, c])[1].toLowerCase();
+        const parts = [];
+        if (x.code !== x.base) parts.push(`${nm(x.code)} (beosztás: ${nm(x.base)})`);
+        if (x.hrs) parts.push('idő: ' + esc(x.hrs));
+        if (+x.plus) parts.push('+' + x.plus + ' óra túlóra');
+        ev.push(`<li><b>${x.d}.</b> ${parts.join(', ')}</li>`);
+      }
+      if (hol && /^(N|É|TN|TÉ)$/.test(x.code)) ev.push(`<li><b>${x.d}.</b> munka ünnepnapon</li>`);
+    }
+    const z = szab(y);
+    const rows = [['Havibéres alapbér', r.alap], ['Fizetett szabadság', r.szab], ['Betegszabadság', r.beteg], ['Rendkívüli munkavégzés', r.rendk + r.tulpih + r.tul], ['Délutáni pótlék', r.du], ['Éjszakai pótlék', r.ej], ['Folytonos pótlék', r.foly], ['Ünnepnapi pótlék', r.unnep], ['Nyugdíjpénztár (munkáltatói)', r.nyp], ['Teljesítménybér', r.jut], ['Kereten felüli túlóra', r.keret], ['Szabadságpénz', r.szp], ['Hiányzásmentes jutalom', r.hmj], ['Egyéb bruttó', r.egyb]].filter(x => x[1]);
+    const F = n => Math.round(n).toLocaleString('hu-HU') + ' Ft';
+    const sum = money ? `<div><h3>Bérlap szerint</h3>${rows.map(([a, b]) => `<div class="prw"><span>${a}</span><span>${F(b)}</span></div>`).join('')}<div class="prw t"><span>Bruttó</span><span>${F(r.brutto)}</span></div><div class="prw"><span>Levonások</span><span>${F(r.levon)}</span></div><div class="putal"><span>Várható utalás</span><b>${F(r.utal)}</b></div></div>` :
+      `<div><h3>Órák</h3><div class="prw"><span>Ledolgozandó</span><span>${h.H} óra</span></div><div class="prw"><span>Ledolgozott</span><span>${+(h.J + h.M + h.N).toFixed(2)} óra</span></div><div class="prw"><span>Szabadság</span><span>${h.K} óra</span></div><div class="prw"><span>Beteg</span><span>${h.L} óra</span></div><div class="prw"><span>Túlóra</span><span>${+(h.M + h.N).toFixed(2)} óra</span></div></div>`;
+    out.push(`<section class="pmonth"><div class="ph"><h1>${MON[m-1]} ${y}</h1><div><b>${esc(ME.name)}</b><br>${ME.set.shift} műszak${ld}</div></div>
+      <div class="pgrid">${g}</div>
+      <div class="pcols"><div><h3>Eltérések a beosztástól</h3>${ev.length ? '<ul>' + ev.join('') + '</ul>' : '<p style="margin:0;color:var(--dim)">Nincs – a beosztás szerint.</p>'}</div>${sum}</div>
+      <div class="pstat"><span>Ledolgozandó: <b>${h.H} óra</b></span><span>Ledolgozott: <b>${+(h.J + h.M + h.N).toFixed(2)} óra</b></span><span>Szabadság ebben a hónapban: <b>${h.K} óra (${nap(h.K)} nap)</b></span>${z.total ? `<span>Éves szabadságból maradt: <b>${(+z.left.toFixed(2)).toLocaleString('hu-HU')} óra (${nap(z.left)} nap)</b></span>` : ''}</div>
+      <div class="pfoot"><span>N nappal 06–18 · É éjszaka 18–06 · SZ szabadság · B beteg · TN/TÉ túlóra pihenőnapon · pötty: módosított nap</span><span>BÉR//KALK ${esc($('ver').textContent)} · ${new Date().toLocaleDateString('hu-HU')}</span></div></section>`);
+    if (++m > 12) { m = 1; y++; }
+  }
+  return out.join('');
+}
+window.__printDone = ok => flash(ok ? 'PDF elmentve' : 'A PDF mentése megszakadt');
+$('pr-go').onclick = async () => {
+  let y1 = +$('pr-y1').value, m1 = +$('pr-m1').value, y2 = +$('pr-y2').value, m2 = +$('pr-m2').value;
+  if (y2 * 12 + m2 < y1 * 12 + m1) { [y1, m1, y2, m2] = [y2, m2, y1, m1]; }
+  if ((y2 * 12 + m2) - (y1 * 12 + m1) > 59) { flash('Legfeljebb 60 hónap'); return; }
+  $('printarea').innerHTML = buildReport(y1, m1, y2, m2, $('pr-money').checked);
+  const nm = `berkalkulator-${ME.name.replace(/[^\p{L}\p{N}]+/gu, '_')}-${y1}-${String(m1).padStart(2,'0')}` + (y1 * 12 + m1 === y2 * 12 + m2 ? '' : `_${y2}-${String(m2).padStart(2,'0')}`);
+  await new Promise(r => setTimeout(r, 150));
+  try {
+    if (window.desktopFile && desktopFile.printPdf) { window.__printDone(await desktopFile.printPdf(nm + '.pdf')); return; }
+    if (window.AndroidFile && AndroidFile.print) { AndroidFile.print(nm); return; }
+    window.print();
+  } catch (e) { flash('Nem sikerült a PDF'); }
+};
 { const v = $('ver'); if (!/\d/.test(v.textContent)) v.textContent = 'fejlesztői változat'; }
 renderAll();
 

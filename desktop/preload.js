@@ -2,5 +2,6 @@
 const { contextBridge, ipcRenderer } = require('electron');
 contextBridge.exposeInMainWorld('desktopFile', {
   save: (name, text) => ipcRenderer.invoke('file-save', name, text),
-  open: () => ipcRenderer.invoke('file-open')
+  open: () => ipcRenderer.invoke('file-open'),
+  printPdf: (name) => ipcRenderer.invoke('print-pdf', name)
 });
