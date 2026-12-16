@@ -124,14 +124,14 @@ A **Beállítás → Vezető beállítók** résznél bepipálhatod, hogy a műs
 A **Beállítás → Nyomtatás / PDF** résznél kiválasztod a kezdő és a záró hónapot (legfeljebb 12 hónap, évhatáron át is), és a teljes időszak **egyetlen A4-es lapra** kerül a kiválasztott témában. **Bérösszeg nem kerül a PDF-be.**
 
 - **Tájolás:** álló vagy fekvő. Fekvőben a hónapok legfeljebb 4 oszlopban, állóban 3 oszlopban vannak.
-- **Mi legyen rajta** (pipákkal, megjegyzi): név és műszak a fejlécben, a vezető beállító neve, az eltérések hónaponként (pl. „SZ: 4, 5”), az összesítő mezők (ledolgozandó, ledolgozott, szabadság…), a jelmagyarázat, és a „BÉR//KALK verzió · dátum” felirat. A cím (időszak) és a naptárak mindig rajta vannak.
+- **Mi legyen rajta** (pipákkal, megjegyzi): név és műszak a fejlécben, a vezető beállító neve, az eltérések hónaponként (pl. „SZ: 4, 5”), az összesítő mezők (ledolgozandó, ledolgozott, szabadság…), a jelmagyarázat, és a „BÉR//KALK verzió · dátum” felirat. A cím (időszak) és a naptárak mindig rajta vannak; a hónapok mellett csak akkor áll évszám, ha az időszak közben új év kezdődik.
 
 Gépen mentésablak nyílik; telefonon a nyomtatás ablakban válaszd a „Mentés PDF-ként” lehetőséget.
 
 ### Témák
-A **Beállítás → Megjelenés** résznél: Cyberpunk, Iroda, Windows 11, Windows 95, Terminál, Pasztell, GNOME Adwaita (világos és sötét), KDE Breeze Dark, Catppuccin Mocha és Latte, Nord, Dracula, Gruvbox, Arch Linux.
+A **Beállítás → Megjelenés** résznél 26 téma: Cyberpunk, Iroda, Windows 11, Windows 95, Terminál, Pasztell, GNOME Adwaita (világos és sötét), KDE Breeze Dark, Catppuccin Mocha és Latte, Nord, Dracula, Gruvbox, Arch Linux, Ubuntu Yaru, Solarized (világos és sötét), Tokyo Night, One Dark, Monokai, Rosé Pine, Everforest, Kanagawa, Synthwave és Papír (fekete-fehér).
 
-A téma a PDF-re is vonatkozik; nyomtatáshoz a világos témák (Iroda, Adwaita, Latte, Pasztell) a legtakarékosabbak.
+A téma a PDF-re is vonatkozik. Nyomtatáshoz a **Papír** téma a legjobb (fekete-fehér, az éjszakák csíkozva), de a világos témák (Iroda, Adwaita, Latte, Solarized világos, Ubuntu) is takarékosak.
 
 ---
 

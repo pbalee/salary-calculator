@@ -6,7 +6,7 @@
 <title>Bérkalkulátor</title>
 <meta name="claude:search" content="Bérkalkulátor folyamatos, 12 órás műszakrendhez: a 2026-os és 2027-es éves beosztásból és a besorolási bérből havonta kiszámolja a várható nettó utalást. Napra koppintva beírható szabadság, betegség, túlóra vagy rövidebb munkaidő, és a bérlap szerinti tételek is látszanak. Telefonos alkalmazás havi naptárral, éves összesítővel és választható témákkal: neon cyberpunk, irodai, Windows 11, Windows 95, zöld terminál és pasztell.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Orbitron:wght@600;800;900&family=Open+Sans:wght@400;600;700&family=Nunito:wght@400;600;800&family=VT323&family=Cantarell:wght@400;700&family=Noto+Sans:wght@400;600;700&family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@400;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Orbitron:wght@600;800;900&family=Open+Sans:wght@400;600;700&family=Nunito:wght@400;600;800&family=VT323&family=Cantarell:wght@400;700&family=Noto+Sans:wght@400;600;700&family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@400;700;800&family=Ubuntu:wght@400;500;700&display=swap" rel="stylesheet">
 <script>try{var k=JSON.parse(localStorage.getItem('berkalk2027:v1')||'{}');var sk=k.skin||(k.set&&k.set.skin);if(sk)document.documentElement.dataset.skin=sk}catch(e){}</script>
 <style>
 :root{color-scheme:dark;--fs:16px;--bg:#07040f;--bgi:radial-gradient(120% 60% at 100% 0,#2b0a4a 0,transparent 60%),radial-gradient(90% 50% at 0 100%,#062a3a 0,transparent 60%);--panel:#120a24;--line:#2a1a4d;--ink:#ece6ff;--dim:#8a7fb0;--c1:#00f0ff;--c2:#ff2bd6;--c3:#f5ff3b;--or:#ff8a2b;--gr:#5cff8a;--hd:'Orbitron',sans-serif;--bd:'Chakra Petch',system-ui,sans-serif;--g:1;--rad:0px;--scan:1;--fbg:#0b0618;--on1:#05030b;--tt:uppercase;--cut:polygon(0 0,calc(100% - 22px) 0,100% 22px,100% 100%,22px 100%,0 calc(100% - 22px));--cut2:polygon(0 0,80% 0,100% 20%,100% 100%,20% 100%,0 80%);--hero:linear-gradient(135deg,color-mix(in srgb,var(--c1) 12%,transparent),color-mix(in srgb,var(--c2) 10%,transparent));--herobd:color-mix(in srgb,var(--c1) 45%,transparent);--bev:none;--sunk:none;--tab:rgba(7,4,15,.94);--hw:900}
@@ -24,6 +24,20 @@
 :root[data-skin=dracula]{color-scheme:dark;--bg:#282a36;--bgi:none;--panel:#21222c;--line:#44475a;--ink:#f8f8f2;--dim:#a4acd4;--c1:#8be9fd;--c2:#ff79c6;--c3:#50fa7b;--or:#ffb86c;--gr:#bd93f9;--hd:'JetBrains Mono',monospace;--bd:'Inter',system-ui,sans-serif;--g:0;--rad:6px;--scan:0;--fbg:#191a21;--on1:#282a36;--tt:none;--cut:none;--cut2:none;--hero:#44475a;--herobd:#6272a4;--tab:rgba(25,26,33,.97);--hw:800}
 :root[data-skin=gruvbox]{color-scheme:dark;--bg:#282828;--bgi:none;--panel:#32302f;--line:#504945;--ink:#ebdbb2;--dim:#a89984;--c1:#83a598;--c2:#d3869b;--c3:#fabd2f;--or:#fe8019;--gr:#b8bb26;--hd:'JetBrains Mono',monospace;--bd:'JetBrains Mono',monospace;--g:0;--rad:2px;--scan:0;--fbg:#1d2021;--on1:#1d2021;--tt:none;--cut:none;--cut2:none;--hero:#3c3836;--herobd:#665c54;--tab:rgba(29,32,33,.97);--hw:800}
 :root[data-skin=arch]{color-scheme:dark;--bg:#0f1316;--bgi:radial-gradient(90% 50% at 100% 0,#0b3d5c 0,transparent 70%);--panel:#171c21;--line:#27313b;--ink:#e6edf3;--dim:#8b98a5;--c1:#1793d1;--c2:#a882ff;--c3:#3fd17f;--or:#f0883e;--gr:#3fb9a5;--hd:'Noto Sans',system-ui,sans-serif;--bd:'Noto Sans',system-ui,sans-serif;--g:0;--rad:6px;--scan:0;--fbg:#0b0f12;--on1:#fff;--tt:none;--cut:none;--cut2:none;--hero:linear-gradient(135deg,#12324a,#171c21);--herobd:#1793d1;--tab:rgba(15,19,22,.97);--hw:800}
+:root[data-skin=solarlight]{color-scheme:light;--bg:#fdf6e3;--bgi:none;--panel:#eee8d5;--line:#d6ceb5;--ink:#073642;--dim:#5f7378;--c1:#268bd2;--c2:#6c71c4;--c3:#5f7a00;--or:#cb4b16;--gr:#2aa198;--hd:'Inter',system-ui,sans-serif;--bd:'Inter',system-ui,sans-serif;--g:0;--rad:4px;--scan:0;--fbg:#fdf6e3;--on1:#fdf6e3;--tt:none;--cut:none;--cut2:none;--hero:#eee8d5;--herobd:#d6ceb5;--tab:rgba(238,232,213,.97);--hw:800}
+:root[data-skin=solardark]{color-scheme:dark;--bg:#002b36;--bgi:none;--panel:#073642;--line:#0f4a57;--ink:#eee8d5;--dim:#93a1a1;--c1:#268bd2;--c2:#d33682;--c3:#b5c200;--or:#cb4b16;--gr:#2aa198;--hd:'Inter',system-ui,sans-serif;--bd:'Inter',system-ui,sans-serif;--g:0;--rad:4px;--scan:0;--fbg:#002b36;--on1:#fdf6e3;--tt:none;--cut:none;--cut2:none;--hero:#073642;--herobd:#0f4a57;--tab:rgba(0,43,54,.97);--hw:800}
+:root[data-skin=tokyo]{color-scheme:dark;--bg:#1a1b26;--bgi:radial-gradient(80% 45% at 100% 0,#292e42 0,transparent 70%);--panel:#16161e;--line:#3b4261;--ink:#c0caf5;--dim:#9aa5ce;--c1:#7aa2f7;--c2:#bb9af7;--c3:#9ece6a;--or:#ff9e64;--gr:#7dcfff;--hd:'Inter',system-ui,sans-serif;--bd:'Inter',system-ui,sans-serif;--g:0;--rad:8px;--scan:0;--fbg:#13131a;--on1:#1a1b26;--tt:none;--cut:none;--cut2:none;--hero:#24283b;--herobd:#3b4261;--tab:rgba(22,22,30,.97);--hw:800}
+:root[data-skin=onedark]{color-scheme:dark;--bg:#282c34;--bgi:none;--panel:#21252b;--line:#3e4451;--ink:#d7dae0;--dim:#9da5b4;--c1:#61afef;--c2:#c678dd;--c3:#98c379;--or:#d19a66;--gr:#56b6c2;--hd:'Inter',system-ui,sans-serif;--bd:'Inter',system-ui,sans-serif;--g:0;--rad:6px;--scan:0;--fbg:#1e2227;--on1:#21252b;--tt:none;--cut:none;--cut2:none;--hero:#2c313a;--herobd:#3e4451;--tab:rgba(33,37,43,.97);--hw:700}
+:root[data-skin=monokai]{color-scheme:dark;--bg:#272822;--bgi:none;--panel:#1e1f1c;--line:#49483e;--ink:#f8f8f2;--dim:#b3ad94;--c1:#66d9ef;--c2:#f92672;--c3:#a6e22e;--or:#fd971f;--gr:#ae81ff;--hd:'JetBrains Mono',monospace;--bd:'Inter',system-ui,sans-serif;--g:0;--rad:3px;--scan:0;--fbg:#1a1a17;--on1:#272822;--tt:none;--cut:none;--cut2:none;--hero:#3e3d32;--herobd:#49483e;--tab:rgba(30,31,28,.97);--hw:800}
+:root[data-skin=rosepine]{color-scheme:dark;--bg:#191724;--bgi:radial-gradient(80% 45% at 100% 0,#26233a 0,transparent 70%);--panel:#1f1d2e;--line:#403d52;--ink:#e0def4;--dim:#908caa;--c1:#9ccfd8;--c2:#c4a7e7;--c3:#f6c177;--or:#eb6f92;--gr:#3e8fb0;--hd:'Inter',system-ui,sans-serif;--bd:'Inter',system-ui,sans-serif;--g:0;--rad:12px;--scan:0;--fbg:#16141f;--on1:#191724;--tt:none;--cut:none;--cut2:none;--hero:linear-gradient(135deg,#26233a,#1f1d2e);--herobd:#403d52;--tab:rgba(31,29,46,.97);--hw:800}
+:root[data-skin=everforest]{color-scheme:dark;--bg:#2d353b;--bgi:none;--panel:#343f44;--line:#475258;--ink:#d3c6aa;--dim:#9da9a0;--c1:#7fbbb3;--c2:#d699b6;--c3:#a7c080;--or:#e69875;--gr:#83c092;--hd:'Nunito',system-ui,sans-serif;--bd:'Nunito',system-ui,sans-serif;--g:0;--rad:10px;--scan:0;--fbg:#272e33;--on1:#2d353b;--tt:none;--cut:none;--cut2:none;--hero:#3d484d;--herobd:#475258;--tab:rgba(39,46,51,.97);--hw:800}
+:root[data-skin=kanagawa]{color-scheme:dark;--bg:#1f1f28;--bgi:radial-gradient(90% 50% at 0 100%,#223249 0,transparent 70%);--panel:#2a2a37;--line:#363646;--ink:#dcd7ba;--dim:#a6a28c;--c1:#7e9cd8;--c2:#957fb8;--c3:#98bb6c;--or:#ffa066;--gr:#7aa89f;--hd:'Noto Sans',system-ui,sans-serif;--bd:'Noto Sans',system-ui,sans-serif;--g:0;--rad:6px;--scan:0;--fbg:#16161d;--on1:#1f1f28;--tt:none;--cut:none;--cut2:none;--hero:#2a2a37;--herobd:#54546d;--tab:rgba(22,22,29,.97);--hw:700}
+:root[data-skin=yaru]{color-scheme:light;--bg:#fafafa;--bgi:linear-gradient(#2c001e 0 64px,transparent 64px);--panel:#fff;--line:#d9d9d9;--ink:#111;--dim:#666;--c1:#e95420;--c2:#77216f;--c3:#0e8420;--or:#c7162b;--gr:#19b6ee;--hd:'Ubuntu',system-ui,sans-serif;--bd:'Ubuntu',system-ui,sans-serif;--g:0;--rad:6px;--scan:0;--fbg:#fff;--on1:#fff;--tt:none;--cut:none;--cut2:none;--hero:#fff;--herobd:#d9d9d9;--tab:rgba(255,255,255,.97);--hw:700}
+:root[data-skin=paper]{color-scheme:light;--bg:#fff;--bgi:none;--panel:#fff;--line:#b5b5b5;--ink:#111;--dim:#555;--c1:#111;--c2:#5a5a5a;--c3:#111;--or:#444;--gr:#333;--hd:'Noto Sans',system-ui,sans-serif;--bd:'Noto Sans',system-ui,sans-serif;--g:0;--rad:2px;--scan:0;--fbg:#fff;--on1:#fff;--tt:none;--cut:none;--cut2:none;--hero:#fff;--herobd:#111;--tab:#fff;--hw:700}
+:root[data-skin=synthwave]{color-scheme:dark;--bg:#241b2f;--bgi:linear-gradient(180deg,#2a1b3d 0,#241b2f 55%,#3b1d3f 100%);--panel:#2a2139;--line:#495495;--ink:#fff;--dim:#b6b1c7;--c1:#36f9f6;--c2:#ff7edb;--c3:#fede5d;--or:#f97e72;--gr:#72f1b8;--hd:'Orbitron',sans-serif;--bd:'Chakra Petch',system-ui,sans-serif;--g:1;--rad:4px;--scan:0;--fbg:#1e1629;--on1:#241b2f;--tt:uppercase;--cut:none;--cut2:none;--hero:linear-gradient(135deg,rgba(255,126,219,.16),rgba(54,249,246,.08));--herobd:#ff7edb;--tab:rgba(36,27,47,.96);--hw:900}
+[data-skin=yaru] .brand,[data-skin=yaru] .brand b,[data-skin=yaru] .who,[data-skin=yaru] .who strong,[data-skin=yaru] .pnav{color:#fff}
+[data-skin=paper] .pgrid .pc.k-É{background:repeating-linear-gradient(135deg,#fff 0 2px,#e6e6e6 2px 4px)}
+[data-skin=paper] .pgrid .pc.k-SZ .c,[data-skin=paper] .day.k-SZ .c{text-decoration:underline}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;background:var(--bg);color:var(--ink);font:var(--fs)/1.45 var(--bd);overflow-x:clip;-webkit-tap-highlight-color:transparent}
 body{background-image:var(--bgi);background-attachment:fixed;min-height:100vh;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
@@ -555,7 +569,18 @@ const SKINS = [
   ['nord','Nord','#2e3440','#eceff4',"'Inter',sans-serif",['#88c0d0','#b48ead','#a3be8c'],0],
   ['dracula','Dracula','#282a36','#f8f8f2',"'JetBrains Mono',monospace",['#8be9fd','#ff79c6','#50fa7b'],0],
   ['gruvbox','Gruvbox','#282828','#ebdbb2',"'JetBrains Mono',monospace",['#83a598','#d3869b','#fabd2f'],0],
-  ['arch','Arch Linux','#0f1316','#1793d1',"'Noto Sans',sans-serif",['#1793d1','#a882ff','#3fd17f'],0]];
+  ['arch','Arch Linux','#0f1316','#1793d1',"'Noto Sans',sans-serif",['#1793d1','#a882ff','#3fd17f'],0],
+  ['yaru','Ubuntu Yaru','#fafafa','#111111',"'Ubuntu',sans-serif",['#e95420','#77216f','#0e8420'],1],
+  ['solarlight','Solarized világos','#fdf6e3','#073642',"'Inter',sans-serif",['#268bd2','#6c71c4','#5f7a00'],1],
+  ['solardark','Solarized sötét','#002b36','#eee8d5',"'Inter',sans-serif",['#268bd2','#d33682','#b5c200'],0],
+  ['tokyo','Tokyo Night','#1a1b26','#c0caf5',"'Inter',sans-serif",['#7aa2f7','#bb9af7','#9ece6a'],0],
+  ['onedark','One Dark','#282c34','#d7dae0',"'Inter',sans-serif",['#61afef','#c678dd','#98c379'],0],
+  ['monokai','Monokai','#272822','#f8f8f2',"'JetBrains Mono',monospace",['#66d9ef','#f92672','#a6e22e'],0],
+  ['rosepine','Rosé Pine','#191724','#e0def4',"'Inter',sans-serif",['#9ccfd8','#c4a7e7','#f6c177'],0],
+  ['everforest','Everforest','#2d353b','#d3c6aa',"'Nunito',sans-serif",['#7fbbb3','#d699b6','#a7c080'],0],
+  ['kanagawa','Kanagawa','#1f1f28','#dcd7ba',"'Noto Sans',sans-serif",['#7e9cd8','#957fb8','#98bb6c'],0],
+  ['synthwave','Synthwave','#241b2f','#fede5d',"'Orbitron',sans-serif",['#36f9f6','#ff7edb','#fede5d'],0],
+  ['paper','Papír (fekete-fehér)','#ffffff','#111111',"'Noto Sans',sans-serif",['#111111','#5a5a5a','#b5b5b5'],1]];
 const KEY = 'berkalk2027:v1';
 const $ = id => document.getElementById(id);
 let show = false;
@@ -614,8 +639,8 @@ function flash(t) { const e = $('saved'); if (e) { e.textContent = t; clearTimeo
 function applySkin() {
   const id = SKINS.some(s => s[0] === st.skin) ? st.skin : 'cyber', s = SKINS.find(x => x[0] === id);
   document.documentElement.dataset.skin = id;
-  const bar = id === 'w95' ? '#000080' : id === 'office' ? '#2b579a' : s[2];
-  try { if (window.AndroidBar) AndroidBar.bar(bar, s[6] === 1 && id !== 'office'); } catch (e) {}
+  const bar = id === 'w95' ? '#000080' : id === 'office' ? '#2b579a' : id === 'yaru' ? '#2c001e' : s[2];
+  try { if (window.AndroidBar) AndroidBar.bar(bar, s[6] === 1 && id !== 'office' && id !== 'yaru'); } catch (e) {}
 }
 
 const dkey = (m, d, y = st.year) => y + '-' + String(m).padStart(2,'0') + '-' + String(d).padStart(2,'0');
@@ -923,7 +948,8 @@ function buildReport(y1, m1, y2, m2, o) {
       }
     }
     const note = Object.entries(grp).map(([k, v]) => `<b>${k}:</b> ${v.join(', ')}`).join(' · ');
-    return `<div class="pm"><h2>${MON[m-1]} ${y}</h2><div class="pgrid">${g}</div>${o.notes ? `<div class="pnote">${note}</div>` : ''}</div>`;
+    const showY = n > 1 && (y !== y1 && m === 1);
+    return `<div class="pm"><h2>${MON[m-1]}${showY ? ' ' + y : ''}</h2><div class="pgrid">${g}</div>${o.notes ? `<div class="pnote">${note}</div>` : ''}</div>`;
   });
   const z = szab(y2), r2f = v => (+v.toFixed(2)).toLocaleString('hu-HU');
   const range = n === 1 ? `${MON[m1-1]} ${y1}` : `${y1}. ${MON[m1-1].toLowerCase()} – ${y2}. ${MON[m2-1].toLowerCase()}`;
