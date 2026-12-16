@@ -133,7 +133,7 @@ button,input,select{font:inherit;color:inherit}button{cursor:pointer;border:0;ba
   <div class="dow"><div>H</div><div>K</div><div>Sze</div><div>Cs</div><div>P</div><div>Szo</div><div>V</div></div>
   <div class="grid" id="grid"></div>
   <div class="legend"><span><i style="color:var(--c1)">N</i>nappal</span><span><i style="color:var(--c2)">É</i>éjszaka</span><span><i style="color:var(--c3)">SZ</i>szabadság</span><span><i style="color:var(--or)">B</i>beteg</span><span><i style="color:var(--gr)">T</i>túlóra</span><span><i style="color:var(--or)">12</i>ünnepnap</span></div>
-  <p class="hint">Koppints egy napra, ha szabadság, betegség, túlóra vagy rövidebb nap volt. Az összegek lent vannak, alapból elrejtve.</p>
+  <p class="hint">Koppints egy napra, ha szabadság, betegség, túlóra vagy rövidebb nap volt – ott az aznapi műszakokat is látod. Az összegek lent vannak, alapból elrejtve. A hónap nevére koppintva a mai hónapra ugrik.</p>
 </section>
 
 <style>
@@ -246,7 +246,7 @@ button,input,select{font:inherit;color:inherit}button{cursor:pointer;border:0;ba
     <div class="prow"><button class="pbtn" id="padd">+ Új személy</button><button class="pbtn" id="pdel">Személy törlése</button></div>
     <div class="prow"><button class="pbtn hi" id="fsave">Mentés fájlba</button><button class="pbtn hi" id="fopen">Megnyitás fájlból</button></div>
     <input type="file" id="fpick" accept=".json,application/json" hidden>
-    <p class="hint">Koppints egy névre a váltáshoz; a nevet lent, az Alapadatoknál írhatod át. A „Mentés fájlba” az összes személyt egy .json fájlba menti – ezt átmásolhatod telefonról gépre vagy fordítva, és ott a „Megnyitás fájlból” gombbal betöltheted. Betöltéskor kiválaszthatod, kiket veszel át.</p>
+    <p class="hint">Koppints egy névre a váltáshoz (vagy a fejlécben a ‹ › nyilakkal); a nevet lent, az Alapadatoknál írhatod át. A „Mentés fájlba” az összes személyt, a vezető beállítók neveit és a témát egy .json fájlba menti – ezt átmásolhatod telefonról gépre vagy fordítva, és ott a „Megnyitás fájlból” gombbal betöltheted. Betöltéskor kiválaszthatod, kiket és hogy a beállításokat is átvegye-e; az azonos nevű személyt felülírja, nem duplikálja.</p>
   </div></div>
   <div class="card"><h2>Vezető beállítók</h2><div class="rows">
     <label class="chk"><input type="checkbox" id="l-on"> <span>Nevek megjelenítése a műszak mellett</span></label>
@@ -289,7 +289,7 @@ button,input,select{font:inherit;color:inherit}button{cursor:pointer;border:0;ba
   </div></div>
   <p class="save" id="saved"></p>
   <button class="btn" id="reset">Személy adatainak törlése (alapra)</button>
-  <p class="hint">A számítás három valódi bérlapon ellenőrizve (2026. júl., aug., nov.). A 2026-os beosztás a 2027-es 28 napos ciklusából visszaszámolt – műszakcserét a napra koppintva írj át. Családi kedvezmény/gyermek: 1 gyerek 133 330, 2 gyerek 266 660, 3+ gyerek 440 000 Ft adóalap (2026-tól, 2027-ben változatlan). Nem számol táppénzt (16. naptól) és béremelést – az alapbért írd át, ha változik.</p>
+  <p class="hint">A számítás valódi bérlapokon ellenőrizve. Minden év beosztása a 2027-es hivatalos beosztás 28 napos ciklusából számolt – műszakcserét a napra koppintva írj át. Családi kedvezmény/gyermek: 1 gyerek 133 330, 2 gyerek 266 660, 3+ gyerek 440 000 Ft adóalap (2026-tól, 2027-ben változatlan). Nem számol táppénzt (16. naptól) és béremelést – az alapbért írd át, ha változik.</p>
 </section>
 
 <style>

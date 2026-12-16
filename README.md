@@ -2,7 +2,7 @@
 
 Előre megmutatja, mennyi lesz a havi utalásod: az éves beosztásból, a besorolási béredből és a beírt
 szabadságokból, túlórákból kiszámolja a bérlap szerinti tételeket és a várható nettó összeget.
-Működik **Androidon**, **Windowson** és **Arch Linuxon**, internet nélkül.
+Működik **Androidon**, **Windowson** és **Arch Linuxon**, internet nélkül. Van mellé egy egyszemélyes **Excel-változat** is.
 
 > A számítás valódi bérlapokon lett ellenőrizve, és forintra egyezik velük. Ettől még becslés:
 > a hivatalos összeg mindig a bérlapon szereplő.
@@ -19,6 +19,7 @@ Mindig a legfrissebb verzió:
 | Windows (telepítés nélkül) | [Berkalkulator-Windows-Portable.exe](https://github.com/pbalee/salary-calculator/releases/latest/download/Berkalkulator-Windows-Portable.exe) |
 | Arch Linux | [Berkalkulator-Linux.pacman](https://github.com/pbalee/salary-calculator/releases/latest/download/Berkalkulator-Linux.pacman) |
 | Linux, telepítés nélkül | [Berkalkulator-Linux.AppImage](https://github.com/pbalee/salary-calculator/releases/latest/download/Berkalkulator-Linux.AppImage) |
+| Excel (egy személyre) | [Berkalkulator.xlsx](https://github.com/pbalee/salary-calculator/raw/main/excel/Berkalkulator.xlsx) |
 
 Az összes verzió: [Releases](https://github.com/pbalee/salary-calculator/releases)
 
@@ -50,16 +51,22 @@ AppImage-ként, telepítés nélkül: `chmod +x Berkalkulator-Linux.AppImage`, m
 
 A **Beállítás** fülön:
 
-1. **Név** – nem kötelező.
+1. **Név** – így jelenik meg a fejlécben és a PDF-en.
 2. **Műszak** – A, B, C vagy D.
-3. **Besorolási bér** – a bérlapon: „Besorolási bér/Havi”.
+3. **Besorolási bér** – a bérlapon: „Besorolási bér/Havi”. (A kiinduló 500 000 Ft csak minta, írd át.)
 4. **Távolléti díj óradíja** – a bérlapon: a fizetett szabadság összege osztva az óráival. Ettől függ a szabadság és a betegszabadság díja.
 5. **Gyermekek száma** – ebből számolja a családi kedvezményt. Ha megosztod a házastárssal, vagy a bérlapodon más összeg szerepel, az egyéni összeget írd be.
 6. **Szabadság** – az éves keret órában. A bérlapon: „Évi szabadság … nap / … óra”.
+7. Ha szeretnéd: **Vezető beállítók** nevei és a **Megjelenés** (téma).
 
 Ennyi elég: a **Hónap** fülön már látod a beosztást és a várható utalást.
 
 ## Használat
+
+### Kezelőfelület
+- Lent három fül: **Hónap**, **Év**, **Beállítás**. A jobb alsó sarokban a verziószám látszik.
+- A jobb felső sarokban a kiválasztott személy neve és műszakja. Ha több személy van, a név melletti **‹ ›** nyilakkal válthatsz, a névre koppintva a Beállításokhoz jutsz.
+- Számítógépen, széles ablakban a naptár bal oldalt, az összegek és a részletek jobb oldalt vannak; keskeny ablakban ugyanaz, mint a telefonon.
 
 ### Most dolgozó műszak
 A Hónap fül tetején mindig látszik, **melyik műszak dolgozik éppen most** (nappal 06–18, éjszaka 18–06), és hogy a következő váltáskor melyik jön, hány perc múlva. Ha a te műszakod, azt is jelzi. Ez az általános beosztás szerint számol, a műszakcseréket nem ismeri.
@@ -80,7 +87,7 @@ A naptárban a beosztásod látszik. Ha valami másképp alakult, **koppints a n
 - **Túlóra a műszak előtt vagy után:** órában a „Túlóra a műszak előtt/után” mezőbe.
 - **Műszakcsere:** az egyik napot állítsd **O**-ra, a másikat **N**-re vagy **É**-re.
 
-A napra koppintva azt is látod, aznap melyik műszak dolgozik nappal és éjjel, és melyik pihen.
+A napra koppintva azt is látod, aznap melyik műszak dolgozik nappal és éjjel, és melyik pihen (bekapcsolva a vezető beállítók nevével).
 
 A sárga pötty jelzi a módosított napokat, a narancs dátum az ünnepnapot.
 
@@ -95,7 +102,7 @@ Az **Ehavi egyedi adatok** résznél egy hónapra felülírhatod a távolléti d
 Ha megadtad az éves keretet, a naptár felett látszik, mennyi szabadság vehető még ki, órában és napban.
 Egy 12 órás szabadnap **1,5 napnak** számít (8 óra = 1 nap).
 
-### Évek
+### Lapozás és évek
 A hónapok között a **‹ ›** nyilakkal vagy oldalra húzással lapozhatsz, és az év határán is átlép (decemberből a következő év januárjára). A **hónap nevére koppintva** a mai hónapra ugrik. Felül a **‹ 2027 ›** nyilakkal egész évet is válthatsz (2020–2060). A beosztást minden évre a 2027-es hivatalos
 beosztás 28 napos ciklusából számolja, az ünnepnapokat (húsvét és pünkösd is) magától tudja.
 Az **Év** fül az egész év utalásait mutatja.
@@ -103,7 +110,8 @@ Az **Év** fül az egész év utalásait mutatja.
 ### Több személy, adatfájl
 A **Beállítás → Személyek és adatfájl** résznél:
 
-- **+ Új személy:** több ember adatai is vezethetők egy appban. A névre koppintva váltasz közöttük.
+- **+ Új személy:** több ember adatai is vezethetők egy appban. A névre koppintva (vagy a fejlécben a ‹ › nyilakkal) váltasz közöttük.
+- **Személy törlése:** a kiválasztott személyt törli (kétszer kell rákoppintani).
 - **Mentés fájlba:** az összes személyt, a vezető beállítók neveit és a témát egy `.json` fájlba menti.
 - **Megnyitás fájlból:** betölt egy ilyen fájlt. Utána kiválaszthatod, kiket veszel át, és hogy a beállításokat (vezető beállítók nevei, téma) is átvegye-e. Az azonos nevű személyt felismeri és felülírja, így nem lesz kétszer ugyanaz a név.
 
@@ -118,7 +126,7 @@ A **Beállítás → Nyomtatás / PDF** résznél kiválasztod a kezdő és a z�
 ### Témák
 A **Beállítás → Megjelenés** résznél: Cyberpunk, Iroda, Windows 11, Windows 95, Terminál, Pasztell, GNOME Adwaita (világos és sötét), KDE Breeze Dark, Catppuccin Mocha és Latte, Nord, Dracula, Gruvbox, Arch Linux.
 
-A jobb felső sarokban a név melletti **‹ ›** nyilakkal válthatsz a személyek között (ha több van). A jobb alsó sarokban látszik a verziószám.
+A téma a PDF-re is vonatkozik; nyomtatáshoz a világos témák (Iroda, Adwaita, Latte, Pasztell) a legtakarékosabbak.
 
 ---
 
@@ -133,6 +141,9 @@ a másik eszközre a **Mentés fájlba** / **Megnyitás fájlból** gombbal vihe
 | Windows | `%APPDATA%\Berkalkulator` |
 | Arch Linux | `~/.config/Berkalkulator` |
 
+A mentésfájl tartalma: az összes személy (beállítások, naptár, havi adatok), a vezető beállítók nevei és a téma.
+Bérrel kapcsolatos adat van benne, ezért csak megbízható helyre másold.
+
 ### Frissítés
 - **Windows:** töltsd le újra az `.exe`-t, és cseréld le vele a régit. Az adatok megmaradnak.
 - **Arch Linux:** a fenti `curl` és `sudo pacman -U` parancsokkal. Az adatok megmaradnak.
@@ -140,6 +151,17 @@ a másik eszközre a **Mentés fájlba** / **Megnyitás fájlból** gombbal vihe
   1. **Mentés fájlba** a régi appban,
   2. a régi app törlése, az új telepítése,
   3. **Megnyitás fájlból** az új appban.
+
+---
+
+## Excel-változat
+
+Az [excel/Berkalkulator.xlsx](https://github.com/pbalee/salary-calculator/raw/main/excel/Berkalkulator.xlsx) ugyanazzal a számítással dolgozik, mint az alkalmazás, de **egy személyre**: mindenki a saját példányát vezeti.
+
+- A **Beállítások** lapon a sárga cellák: ÉV, műszak, besorolási bér, távolléti díj, gyermekek száma, éves szabadság.
+- Havonta egy lap (01 Január … 12 December): a beosztás magától kitöltődik, a **Módosítás** oszlopba írhatod a kódot (N, É, O, SZ, B, TN, TÉ), mellé a nem 12 órás napot és a túlórát.
+- A jobb oldali dobozban a bérlap szerinti tételek és a várható utalás; az **Éves összesítő** lapon az év és a szabadság-keret.
+- **Minden évhez külön fájlt** használj (Mentés másként, pl. Berkalkulator_2028.xlsx), és abban írd át az évet.
 
 ---
 
