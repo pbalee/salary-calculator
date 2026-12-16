@@ -109,6 +109,9 @@ A **Beállítás → Személyek és adatfájl** résznél:
 
 A fájl telefonról gépre és gépről telefonra is átvihető.
 
+### Vezető beállítók
+A **Beállítás → Vezető beállítók** résznél bepipálhatod, hogy a műszakok mellett a vezető beállító neve is látszódjon, és beírhatod a négy nevet. A nevek a „most dolgozik” sávban és a napra koppintva jelennek meg, és a mentésfájlba is bekerülnek.
+
 ### Témák
 A **Beállítás → Megjelenés** résznél: Cyberpunk, Iroda, Windows 11, Windows 95, Terminál, Pasztell, GNOME Adwaita (világos és sötét), KDE Breeze Dark, Catppuccin Mocha és Latte, Nord, Dracula, Gruvbox, Arch Linux.
 

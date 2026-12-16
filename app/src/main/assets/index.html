@@ -211,6 +211,8 @@ button,input,select{font:inherit;color:inherit}button{cursor:pointer;border:0;ba
 .sk .pv i{position:absolute;left:10px;right:10px;bottom:10px;display:flex;gap:4px}
 .sk .pv i u{flex:1;height:14px;text-decoration:none}
 .sk>span{display:block;padding:8px 10px;font-size:14px;font-weight:600;color:var(--ink);font-family:var(--bd)}
+.chk{display:flex;gap:12px;align-items:center;min-height:44px;margin-bottom:8px;font-size:15px;cursor:pointer}
+.chk input{width:22px;height:22px;accent-color:var(--c1);flex:none}
 .people{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px;margin-bottom:10px}
 .person{text-align:left;padding:10px 12px;border:1px solid var(--line);background:var(--fbg);border-radius:var(--rad);box-shadow:var(--bev);min-height:56px}
 .person b{display:block;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -244,6 +246,16 @@ button,input,select{font:inherit;color:inherit}button{cursor:pointer;border:0;ba
     <div class="prow"><button class="pbtn hi" id="fsave">Mentés fájlba</button><button class="pbtn hi" id="fopen">Megnyitás fájlból</button></div>
     <input type="file" id="fpick" accept=".json,application/json" hidden>
     <p class="hint">Koppints egy névre a váltáshoz; a nevet lent, az Alapadatoknál írhatod át. A „Mentés fájlba” az összes személyt egy .json fájlba menti – ezt átmásolhatod telefonról gépre vagy fordítva, és ott a „Megnyitás fájlból” gombbal betöltheted. Betöltéskor kiválaszthatod, kiket veszel át.</p>
+  </div></div>
+  <div class="card"><h2>Vezető beállítók</h2><div class="rows">
+    <label class="chk"><input type="checkbox" id="l-on"> <span>Nevek megjelenítése a műszak mellett</span></label>
+    <div id="l-fields">
+      <div class="fld"><label for="l-A">A műszak</label><input id="l-A" data-l="A" autocomplete="off" placeholder="név"></div>
+      <div class="fld"><label for="l-B">B műszak</label><input id="l-B" data-l="B" autocomplete="off" placeholder="név"></div>
+      <div class="fld"><label for="l-C">C műszak</label><input id="l-C" data-l="C" autocomplete="off" placeholder="név"></div>
+      <div class="fld"><label for="l-D">D műszak</label><input id="l-D" data-l="D" autocomplete="off" placeholder="név"></div>
+    </div>
+    <p class="hint">A „most dolgozik” sávban és a napra koppintva látszik, ki vezeti az adott műszakot.</p>
   </div></div>
   <div class="card"><h2>Megjelenés</h2><div class="rows"><div class="skins" id="skins"></div></div></div>
   <div class="card"><h2>Alapadatok</h2><div class="rows">
@@ -515,7 +527,7 @@ function peopleOf(o) {
   if (o.set || o.days) return [normPerson({name: (o.set && o.set.name) || 'Én', set: o.set, days: o.days, months: o.months})];
   return [];
 }
-let st = {v: 2, people: [newPerson('Én')], active: '', year: 2027, cur: 1, skin: 'cyber'};
+let st = {v: 2, people: [newPerson('Én')], active: '', year: 2027, cur: 1, skin: 'cyber', leaders: {on: false, A: '', B: '', C: '', D: ''}};
 let ME = st.people[0];
 function sync() { ME = st.people.find(p => p.id === st.active) || st.people[0]; st.active = ME.id; }
 sync();
@@ -530,6 +542,7 @@ function merge(o) {
   st.cur = +o.cur >= 1 && +o.cur <= 12 ? +o.cur : 1;
   st.year = +o.year >= 2020 && +o.year <= 2060 ? +o.year : 2027;
   st.skin = o.skin || (o.set && o.set.skin) || 'cyber';
+  st.leaders = Object.assign({on: false, A: '', B: '', C: '', D: ''}, o.leaders || {});
   sync();
 }
 function save() {
@@ -622,6 +635,8 @@ $('skins').innerHTML = SKINS.map(([id, n, bg, fg, f, c]) => `<button class="sk" 
 function renderSet() {
   for (const e of document.querySelectorAll('[data-k]')) if (document.activeElement !== e) e.value = e.dataset.k === 'name' ? ME.name : (ME.set[e.dataset.k] ?? '');
   renderPeople();
+  $('l-on').checked = !!st.leaders.on; $('l-fields').hidden = !st.leaders.on;
+  for (const e of document.querySelectorAll('[data-l]')) if (document.activeElement !== e) e.value = st.leaders[e.dataset.l] || '';
   { const z = szab(), zz = (ME.set.szab || {})[st.year] || {};
     $('szh').textContent = 'Szabadság ' + st.year; $('z-total-l').textContent = 'Éves szabadság ' + st.year + '-ban (óra)';
     for (const e of document.querySelectorAll('[data-z]')) if (document.activeElement !== e) e.value = zz[e.dataset.z] ?? '';
@@ -639,6 +654,7 @@ function renderAll() { applySkin(); renderNow(); renderMonth(); renderYear(); re
 const num = v => { const t = String(v).replace(/\s/g,'').replace(',', '.'); return t === '' ? '' : (isNaN(+t) ? '' : +t); };
 document.addEventListener('input', e => {
   const t = e.target;
+  if (t.dataset.l) { st.leaders[t.dataset.l] = t.value.slice(0, 50); save(); renderNow(); return; }
   if (t.dataset.z) { ME.set.szab = ME.set.szab || {}; const z = ME.set.szab[st.year] = ME.set.szab[st.year] || {}; const v = num(t.value); if (v === '') delete z[t.dataset.z]; else z[t.dataset.z] = v; save(); renderMonth(); renderYear(); renderSet(); return; }
   if (t.dataset.k === 'name') { ME.name = t.value.slice(0, 60); save(); renderMonth(); renderPeople(); return; }
   if (t.dataset.k) { ME.set[t.dataset.k] = num(t.value); }
@@ -689,7 +705,7 @@ function openSheet(d) {
   $('dsub').textContent = 'Beosztás szerint: ' + CODES.find(c => c[0] === x.base)[1].toLowerCase() + (HOL.has(dkey(m,d)) ? ' · ünnepnap' : '');
   const who = k => [...'ABCD'].find(sh => baseCode(sh, st.year, m, d) === k);
   const off = [...'ABCD'].filter(sh => baseCode(sh, st.year, m, d) === 'O');
-  $('dshifts').innerHTML = `<span class="n">Nappal 06–18: <b>${who('N')}</b> műszak</span><span class="e">Éjszaka 18–06: <b>${who('É')}</b> műszak</span><span>Pihenő: ${off.join(', ')}</span>`;
+  $('dshifts').innerHTML = `<span class="n">Nappal 06–18: <b>${who('N')}</b> műszak${lname(who('N'))}</span><span class="e">Éjszaka 18–06: <b>${who('É')}</b> műszak${lname(who('É'))}</span><span>Pihenő: ${off.map(x => x + lname(x)).join(', ')}</span>`;
   $('d-hrs').value = x.hrs; $('d-plus').value = +x.plus ? x.plus : '';
   drawCodes(); $('shade').hidden = false;
 }
@@ -725,7 +741,8 @@ $('pdel').onclick = () => {
   const b = $('pdel'); if (st.people.length < 2) return;
   if (!b.dataset.arm) { b.dataset.arm = 1; b.textContent = 'Biztos? „' + ME.name + '” törlése'; setTimeout(() => { delete b.dataset.arm; b.textContent = 'Személy törlése'; }, 3000); return; }
   delete b.dataset.arm; b.textContent = 'Személy törlése';
-  st.people = st.people.filter(p => p.id !== ME.id); st.active = st.people[0].id; sync(); save(); // ---- most dolgozó műszak (általános beosztás szerint) ----
+  st.people = st.people.filter(p => p.id !== ME.id); st.active = st.people[0].id; sync(); save(); const lname = sh => st.leaders && st.leaders.on && st.leaders[sh] ? ' (' + esc(st.leaders[sh]) + ')' : '';
+// ---- most dolgozó műszak (általános beosztás szerint) ----
 function nowShift(t = new Date()) {
   const h = t.getHours(), kind = h >= 6 && h < 18 ? 'N' : 'É', day = new Date(t.getFullYear(), t.getMonth(), t.getDate() - (h < 6 ? 1 : 0));
   const who = (k, d) => [...'ABCD'].find(s => baseCode(s, d.getFullYear(), d.getMonth() + 1, d.getDate()) === k);
@@ -740,7 +757,7 @@ function renderNow() {
   const k = n.kind === 'N' ? 'var(--c1)' : 'var(--c2)';
   b.style.setProperty('--k', k); b.classList.toggle('me', mine);
   const left = n.mins >= 60 ? Math.floor(n.mins / 60) + ' ó ' + (n.mins % 60) + ' p' : n.mins + ' perc';
-  b.innerHTML = `<span class="sh">${n.cur}</span><span class="tx">Most ${n.cur === 'A' ? 'az' : 'a'} <b>${n.cur} műszak</b> dolgozik (${n.kind === 'N' ? 'nappal, 06–18' : 'éjszaka, 18–06'})${mine ? ' – <b>te is</b>' : ''}<small>${String(n.ends).padStart(2, '0')}:00-tól (${left} múlva): ${n.nxt} műszak, ${n.nk === 'N' ? 'nappal' : 'éjszaka'}${nextMine ? ' – te jössz' : ''}</small></span>`;
+  b.innerHTML = `<span class="sh">${n.cur}</span><span class="tx">Most ${n.cur === 'A' ? 'az' : 'a'} <b>${n.cur} műszak</b>${lname(n.cur)} dolgozik (${n.kind === 'N' ? 'nappal, 06–18' : 'éjszaka, 18–06'})${mine ? ' – <b>te is</b>' : ''}<small>${String(n.ends).padStart(2, '0')}:00-tól (${left} múlva): ${n.nxt} műszak${lname(n.nxt)}, ${n.nk === 'N' ? 'nappal' : 'éjszaka'}${nextMine ? ' – te jössz' : ''}</small></span>`;
 }
 setInterval(renderNow, 30000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) renderNow(); });
@@ -748,12 +765,13 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden) rend
 renderAll();
 };
 $('who').addEventListener('click', () => tab('set'));
+$('l-on').addEventListener('change', e => { st.leaders.on = e.target.checked; save(); renderNow(); renderSet(); });
 function stepPerson(d) { const n = st.people.length; if (n < 2) return; const i = st.people.findIndex(p => p.id === ME.id); st.active = st.people[(i + d + n) % n].id; sync(); save(); renderAll(); }
 $('pprev').onclick = () => stepPerson(-1); $('pnext').onclick = () => stepPerson(1);
 
 // ---- adatfájl mentése / megnyitása ----
 function fileName() { const d = new Date(); return `berkalkulator-adatok-${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}.json`; }
-function exportText() { return JSON.stringify({app: 'berkalkulator', v: 2, mentve: new Date().toISOString(), people: st.people}, null, 1); }
+function exportText() { return JSON.stringify({app: 'berkalkulator', v: 2, mentve: new Date().toISOString(), people: st.people, leaders: st.leaders}, null, 1); }
 window.__fileSaved = ok => flash(ok ? 'Fájl elmentve' : 'A mentés megszakadt');
 $('fsave').onclick = async () => {
   const name = fileName(), text = exportText();
@@ -763,11 +781,11 @@ $('fsave').onclick = async () => {
     const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], {type: 'application/json'})); a.download = name; document.body.appendChild(a); a.click(); a.remove(); flash('Fájl elmentve');
   } catch (e) { flash('Nem sikerült menteni'); }
 };
-let incoming = [];
+let incoming = [], incomingLeaders = null;
 window.__fileOpened = text => {
   if (text == null) return;
   let o; try { o = JSON.parse(text); } catch (e) { flash('Ez nem Bérkalkulátor adatfájl'); return; }
-  incoming = peopleOf(o);
+  incoming = peopleOf(o); incomingLeaders = o && o.leaders;
   if (!incoming.length) { flash('A fájlban nincs személy'); return; }
   $('implist').innerHTML = incoming.map((p, i) => { const ex = st.people.some(q => q.id === p.id); return `<label class="impp"><input type="checkbox" data-ii="${i}" checked><span><b>${esc(p.name)}</b> · ${esc(p.set.shift)} műszak<small>${ex ? 'Már szerepel – a fájlban lévő változatra cseréli' : 'Új személy – hozzáadja'}</small></span></label>`; }).join('');
   $('imp').hidden = false;
@@ -786,10 +804,12 @@ $('impok').onclick = () => {
     const p = incoming[+c.dataset.ii], i = st.people.findIndex(q => q.id === p.id);
     if (i >= 0) st.people[i] = p; else st.people.push(p); n++;
   }
+  if (incomingLeaders && !['A','B','C','D'].some(k => st.leaders[k])) st.leaders = Object.assign({on: false, A: '', B: '', C: '', D: ''}, incomingLeaders);
   $('imp').hidden = true; incoming = []; sync(); save(); renderAll(); flash(n + ' személy betöltve');
 };
 $('impno').onclick = () => { $('imp').hidden = true; incoming = []; };
 
+const lname = sh => st.leaders && st.leaders.on && st.leaders[sh] ? ' (' + esc(st.leaders[sh]) + ')' : '';
 // ---- most dolgozó műszak (általános beosztás szerint) ----
 function nowShift(t = new Date()) {
   const h = t.getHours(), kind = h >= 6 && h < 18 ? 'N' : 'É', day = new Date(t.getFullYear(), t.getMonth(), t.getDate() - (h < 6 ? 1 : 0));
@@ -805,7 +825,7 @@ function renderNow() {
   const k = n.kind === 'N' ? 'var(--c1)' : 'var(--c2)';
   b.style.setProperty('--k', k); b.classList.toggle('me', mine);
   const left = n.mins >= 60 ? Math.floor(n.mins / 60) + ' ó ' + (n.mins % 60) + ' p' : n.mins + ' perc';
-  b.innerHTML = `<span class="sh">${n.cur}</span><span class="tx">Most ${n.cur === 'A' ? 'az' : 'a'} <b>${n.cur} műszak</b> dolgozik (${n.kind === 'N' ? 'nappal, 06–18' : 'éjszaka, 18–06'})${mine ? ' – <b>te is</b>' : ''}<small>${String(n.ends).padStart(2, '0')}:00-tól (${left} múlva): ${n.nxt} műszak, ${n.nk === 'N' ? 'nappal' : 'éjszaka'}${nextMine ? ' – te jössz' : ''}</small></span>`;
+  b.innerHTML = `<span class="sh">${n.cur}</span><span class="tx">Most ${n.cur === 'A' ? 'az' : 'a'} <b>${n.cur} műszak</b>${lname(n.cur)} dolgozik (${n.kind === 'N' ? 'nappal, 06–18' : 'éjszaka, 18–06'})${mine ? ' – <b>te is</b>' : ''}<small>${String(n.ends).padStart(2, '0')}:00-tól (${left} múlva): ${n.nxt} műszak${lname(n.nxt)}, ${n.nk === 'N' ? 'nappal' : 'éjszaka'}${nextMine ? ' – te jössz' : ''}</small></span>`;
 }
 setInterval(renderNow, 30000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) renderNow(); });
