@@ -43,8 +43,8 @@ ipcMain.handle('file-open', async () => {
   return fs.readFileSync(r.filePaths[0], 'utf8');
 });
 
-ipcMain.handle('print-pdf', async (_e, name) => {
-  const data = await win.webContents.printToPDF({ printBackground: true, pageSize: 'A4', preferCSSPageSize: true, margins: { marginType: 'none' } });
+ipcMain.handle('print-pdf', async (_e, name, landscape) => {
+  const data = await win.webContents.printToPDF({ printBackground: true, pageSize: 'A4', landscape: !!landscape, preferCSSPageSize: true, margins: { marginType: 'none' } });
   const r = await dialog.showSaveDialog(win, { title: 'PDF mentése', defaultPath: path.join(app.getPath('documents'), name), filters: [{ name: 'PDF', extensions: ['pdf'] }] });
   if (r.canceled || !r.filePath) return false;
   fs.writeFileSync(r.filePath, data);

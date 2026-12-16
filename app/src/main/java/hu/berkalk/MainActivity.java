@@ -76,12 +76,15 @@ public class MainActivity extends Activity {
         }
 
         @JavascriptInterface
-        public void print(final String name) {
+        public void print(final String name) { print(name, false); }
+
+        @JavascriptInterface
+        public void print(final String name, final boolean landscape) {
             runOnUiThread(() -> {
                 try {
                     PrintManager pm = (PrintManager) getSystemService(PRINT_SERVICE);
                     PrintAttributes attrs = new PrintAttributes.Builder()
-                        .setMediaSize(PrintAttributes.MediaSize.ISO_A4)
+                        .setMediaSize(landscape ? PrintAttributes.MediaSize.ISO_A4.asLandscape() : PrintAttributes.MediaSize.ISO_A4.asPortrait())
                         .setMinMargins(PrintAttributes.Margins.NO_MARGINS)
                         .build();
                     pm.print(name, web.createPrintDocumentAdapter(name), attrs);
