@@ -161,12 +161,31 @@ Bérrel kapcsolatos adat van benne, ezért csak megbízható helyre másold.
 
 ## Excel-változat
 
-Az [excel/Berkalkulator.xlsx](https://github.com/pbalee/salary-calculator/raw/main/excel/Berkalkulator.xlsx) ugyanazzal a számítással dolgozik, mint az alkalmazás, de **egy személyre**: mindenki a saját példányát vezeti.
+Az [excel/Berkalkulator.xlsx](https://github.com/pbalee/salary-calculator/raw/main/excel/Berkalkulator.xlsx) ugyanazzal a számítással dolgozik, mint az alkalmazás (az „Útmutató” lapon látszik, melyik verzióval), de **egy személyre**: mindenki a saját példányát vezeti.
 
 - A **Beállítások** lapon a sárga cellák: ÉV, műszak, besorolási bér, távolléti díj, gyermekek száma, éves szabadság.
 - Havonta egy lap (01 Január … 12 December): a beosztás magától kitöltődik, a **Módosítás** oszlopba írhatod a kódot (N, É, O, SZ, B, TN, TÉ), mellé a nem 12 órás napot és a túlórát.
 - A jobb oldali dobozban a bérlap szerinti tételek és a várható utalás; az **Éves összesítő** lapon az év és a szabadság-keret.
 - **Minden évhez külön fájlt** használj (Mentés másként, pl. Berkalkulator_2028.xlsx), és abban írd át az évet.
+
+---
+
+## Újdonságok
+
+| Verzió | Változás |
+|---|---|
+| 1.0.25 | Leírások és súgószövegek frissítése |
+| 1.0.24 | PDF: évszám csak évváltáskor; 11 új téma (Ubuntu Yaru, Solarized, Tokyo Night, One Dark, Monokai, Rosé Pine, Everforest, Kanagawa, Synthwave, Papír) |
+| 1.0.23 | PDF: választható elemek, fekvő tájolás |
+| 1.0.21 | Mentésfájl: vezető beállítók és téma is; betöltéskor nincs duplikált név |
+| 1.0.20 | PDF: a teljes időszak egy lapon, bérösszegek nélkül |
+| 1.0.18 | Vezető beállítók nevei |
+| 1.0.17 | Napra koppintva az aznapi műszakok |
+| 1.0.16 | „Most dolgozik” sáv |
+| 1.0.15 | Személylapozás a fejlécben, verziószám, Linux-témák |
+| 1.0.14 | Hónaplapozás évhatáron át, ugrás a mai hónapra |
+| 1.0.12 | Szabadság-keret, bármely év (2020–2060) |
+| 1.0.11 | Több személy, adatfájl mentés/betöltés, széles asztali nézet |
 
 ---
 
