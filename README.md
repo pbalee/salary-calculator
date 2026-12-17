@@ -243,3 +243,7 @@ npm run dist     # csomag a dist/ mappába
 
 A felület módosításához elég az `app/src/main/assets/index.html` fájlt szerkeszteni. Push után a GitHub
 Actions mindhárom platformra új kiadást készít.
+
+## Licenc
+
+MIT, lásd a [LICENSE](LICENSE) fájlt.
