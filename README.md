@@ -152,10 +152,11 @@ Bérrel kapcsolatos adat van benne, ezért csak megbízható helyre másold.
 ### Frissítés
 - **Windows:** töltsd le újra az `.exe`-t, és cseréld le vele a régit. Az adatok megmaradnak.
 - **Arch Linux:** a fenti `curl` és `sudo pacman -U` parancsokkal. Az adatok megmaradnak.
-- **Android:** az új verzió telepítése előtt most még törölni kell a régit, és ezzel a telefonon tárolt adatok is törlődnek. Ezért előtte:
-  1. **Mentés fájlba** a régi appban,
-  2. a régi app törlése, az új telepítése,
-  3. **Megnyitás fájlból** az új appban.
+- **Android:** az 1.0.31-es verziótól az app állandó, saját kulccsal van aláírva, így az új verzió **törlés nélkül, frissítésként** települ a régire, és az adatok megmaradnak.
+  - **Egyszer, utoljára** (ha 1.0.31-nél régebbi van a telefonon): a régi appot még törölni kell, és ezzel a telefonon tárolt adatok is törlődnek. Ezért előtte:
+    1. **Mentés fájlba** a régi appban,
+    2. a régi app törlése, az új telepítése,
+    3. **Megnyitás fájlból** az új appban.
 
 ---
 
@@ -174,6 +175,7 @@ Az [excel/Berkalkulator.xlsx](https://github.com/pbalee/salary-calculator/raw/ma
 
 | Verzió | Változás |
 |---|---|
+| 1.0.31 | Állandó aláíró kulcs: Androidon ezután a frissítés törlés nélkül települ (az átálláskor még egyszer törölni kell a régit) |
 | 1.0.30 | Távolléti díj pontosítása: az osztó a ledolgozott napok beosztás szerinti órái (2026. máj.–nov. jelenléti ívekkel ellenőrizve) |
 | 1.0.29 | A mentésfájl az évet is tárolja (betöltés után ugyanazt az évet mutatja, a szabadságkerettel együtt); ha egy évre nincs megadva szabadságkeret, az előző évit viszi tovább |
 | 1.0.28 | Távolléti díj automatikusan, havonta (2026-os bérlapokkal forintra ellenőrizve); a korábban beírt fix érték törlődik |
