@@ -92,7 +92,7 @@ A napra koppintva azt is látod, aznap melyik műszak dolgozik nappal és éjjel
 A sárga pötty jelzi a módosított napokat, a narancs dátum az ünnepnapot.
 
 ### Összegek
-Az összegek a naptár alatt vannak, és **alapból el vannak rejtve** („••• •••”), hogy a munkahelyen ne lássa más.
+Az összegek a naptár alatt vannak, és **alapból el vannak rejtve** („••• •••”), hogy a munkahelyen ne lássa más – a Beállításoknál a besorolási bér is.
 A **Mutasd** gombbal jelennek meg. Kilépéskor vagy a telefon lezárásakor az app újra elrejti őket.
 
 A **Részletek** a bérlap tételeit mutatja: alapbér, pótlékok, jutalmak, járulékok, SZJA.
@@ -104,7 +104,7 @@ Egy 12 órás szabadnap **1,5 napnak** számít (8 óra = 1 nap).
 
 ### Lapozás és évek
 A hónapok között a **‹ ›** nyilakkal vagy oldalra húzással lapozhatsz, és az év határán is átlép (decemberből a következő év januárjára). A **hónap nevére koppintva** a mai hónapra ugrik. Felül a **‹ 2027 ›** nyilakkal egész évet is válthatsz (2020–2060). A beosztást minden évre a 2027-es hivatalos
-beosztás 28 napos ciklusából számolja, az ünnepnapokat (húsvét és pünkösd is) magától tudja.
+beosztás 28 napos ciklusából számolja, az ünnepnapokat (húsvét és pünkösd is, és 2026-tól december 24-ét) magától tudja.
 Az **Év** fül az egész év utalásait mutatja.
 
 ### Több személy, adatfájl
@@ -124,7 +124,7 @@ A **Beállítás → Vezető beállítók** résznél bepipálhatod, hogy a műs
 A **Beállítás → Nyomtatás / PDF** résznél kiválasztod a kezdő és a záró hónapot (legfeljebb 12 hónap, évhatáron át is), és a teljes időszak **egyetlen A4-es lapra** kerül a kiválasztott témában. **Bérösszeg nem kerül a PDF-be.**
 
 - **Tájolás:** álló vagy fekvő. Fekvőben a hónapok legfeljebb 4 oszlopban, állóban 3 oszlopban vannak.
-- **Mi legyen rajta** (pipákkal, megjegyzi): név és műszak a fejlécben, a vezető beállító neve, az eltérések hónaponként (pl. „SZ: 4, 5”), az összesítő mezők (ledolgozandó, ledolgozott, szabadság…), a jelmagyarázat, és a „BÉR//KALK verzió · dátum” felirat. A cím (időszak) és a naptárak mindig rajta vannak; a hónapok mellett csak akkor áll évszám, ha az időszak közben új év kezdődik.
+- **Mi legyen rajta** (pipákkal, megjegyzi): név és műszak a fejlécben, a vezető beállító neve, az eltérések hónaponként (pl. „SZ: 4, 5”), az összesítő mezők (ledolgozandó, ledolgozott, szabadság…), a jelmagyarázat, a „BÉR//KALK verzió · dátum” felirat, és a **háttérszín** (alapból be van kapcsolva; ha kiveszed, fehér lapra nyomtat, a téma kiemelőszíneivel). A cím (időszak) és a naptárak mindig rajta vannak; a hónapok mellett csak akkor áll évszám, ha az időszak közben új év kezdődik.
 
 Gépen mentésablak nyílik; telefonon a nyomtatás ablakban válaszd a „Mentés PDF-ként” lehetőséget.
 
@@ -174,6 +174,7 @@ Az [excel/Berkalkulator.xlsx](https://github.com/pbalee/salary-calculator/raw/ma
 
 | Verzió | Változás |
 |---|---|
+| 1.0.26 | December 24. ünnepnap (2026-tól); besorolási bér alapból rejtve a beállításokban is; PDF: háttérszín nyomtatása kapcsolható |
 | 1.0.25 | Leírások és súgószövegek frissítése |
 | 1.0.24 | PDF: évszám csak évváltáskor; 11 új téma (Ubuntu Yaru, Solarized, Tokyo Night, One Dark, Monokai, Rosé Pine, Everforest, Kanagawa, Synthwave, Papír) |
 | 1.0.23 | PDF: választható elemek, fekvő tájolás |
