@@ -670,10 +670,13 @@ function baseCode(sh, y, m, d) { const i = Math.round((Date.UTC(y, m - 1, d) - B
 const ZERO12 = [0,0,0,0,0,0,0,0,0,0,0,0];
 // szabadság: éves keret, felhasznált (naptár + korábbi), maradék
 function szab(y = st.year) {
-  const z = (ME.set.szab || {})[y] || {}, total = +z.total || 0, prev = +z.prev || 0;
+  const all = ME.set.szab || {}, z = all[y] || {}, prev = +z.prev || 0;
+  let total = +z.total || 0, from = 0;
+  // ha erre az évre nincs megadva keret, a legutóbbi évét viszi tovább
+  if (!total) for (const k of Object.keys(all).map(Number).sort((a, b) => b - a)) if (k < y && +all[k].total > 0) { total = +all[k].total; from = k; break; }
   let cal = 0; const pre = y + '-';
   for (const [k, o] of Object.entries(ME.days)) if (k.startsWith(pre) && o.code === 'SZ') cal += 12;
-  return {total, prev, cal, used: prev + cal, left: total - prev - cal};
+  return {total, from, prev, cal, used: prev + cal, left: total - prev - cal};
 }
 const nap = h => (+(h / 8).toFixed(2)).toLocaleString('hu-HU');
 function szText(z) { return `<span>Szabadság ${st.year}:</span> <b>${(+z.left.toFixed(2)).toLocaleString('hu-HU')} óra (${nap(z.left)} nap)</b> <span>vehető még ki</span> <small>· keret ${z.total} óra (${nap(z.total)} nap), felhasználva/beírva ${z.used} óra (${nap(z.used)} nap)</small>`; }
@@ -742,6 +745,7 @@ function renderSet() {
   { const z = szab(), zz = (ME.set.szab || {})[st.year] || {};
     $('szh').textContent = 'Szabadság ' + st.year; $('z-total-l').textContent = 'Éves szabadság ' + st.year + '-ban (óra)';
     for (const e of document.querySelectorAll('[data-z]')) if (document.activeElement !== e) e.value = zz[e.dataset.z] ?? '';
+    $('z-total').placeholder = z.from ? z.total + ' (a ' + z.from + '-es keret)' : 'pl. 268';
     $('z-sum').textContent = z.total ? `Keret: ${z.total} óra (${nap(z.total)} nap) · naptárban: ${z.cal} óra · maradt: ${(+z.left.toFixed(2)).toLocaleString('hu-HU')} óra (${nap(z.left)} nap)` : 'Add meg az éves keretet, és a Hónap fülön mutatja, mennyi szabadság van még.'; }
   for (const e of document.querySelectorAll('[data-p]')) if (document.activeElement !== e) { const v = ME.set.pay[e.dataset.p][+e.dataset.i]; e.value = v ? v : ''; }
   for (const b of document.querySelectorAll('#shiftseg button')) b.setAttribute('aria-pressed', b.dataset.sh === ME.set.shift);
@@ -853,7 +857,7 @@ $('pprev').onclick = () => stepPerson(-1); $('pnext').onclick = () => stepPerson
 
 // ---- adatfájl mentése / megnyitása ----
 function fileName() { const d = new Date(); return `berkalkulator-adatok-${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}.json`; }
-function exportText() { return JSON.stringify({app: 'berkalkulator', v: 2, mentve: new Date().toISOString(), people: st.people, leaders: st.leaders, skin: st.skin}, null, 1); }
+function exportText() { return JSON.stringify({app: 'berkalkulator', v: 2, mentve: new Date().toISOString(), people: st.people, leaders: st.leaders, skin: st.skin, year: st.year, cur: st.cur}, null, 1); }
 window.__fileSaved = ok => flash(ok ? 'Fájl elmentve' : 'A mentés megszakadt');
 $('fsave').onclick = async () => {
   const name = fileName(), text = exportText();
@@ -863,14 +867,14 @@ $('fsave').onclick = async () => {
     const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], {type: 'application/json'})); a.download = name; document.body.appendChild(a); a.click(); a.remove(); flash('Fájl elmentve');
   } catch (e) { flash('Nem sikerült menteni'); }
 };
-let incoming = [], incomingLeaders = null, incomingSkin = null;
+let incoming = [], incomingLeaders = null, incomingSkin = null, incomingView = null;
 const norm = x => String(x || '').trim().toLocaleLowerCase('hu');
 const blankMe = p => p.name === 'Én' && !Object.keys(p.days).length && !Object.keys(p.months).length;
 const findP = p => st.people.findIndex(q => q.id === p.id || norm(q.name) === norm(p.name));
 window.__fileOpened = text => {
   if (text == null) return;
   let o; try { o = JSON.parse(text); } catch (e) { flash('Ez nem Bérkalkulátor adatfájl'); return; }
-  incomingLeaders = o && o.leaders; incomingSkin = o && o.skin;
+  incomingLeaders = o && o.leaders; incomingSkin = o && o.skin; incomingView = o && +o.year >= 2020 && +o.year <= 2060 ? {year: +o.year, cur: +o.cur >= 1 && +o.cur <= 12 ? +o.cur : st.cur} : null;
   // a fájlon belüli azonos nevűekből a legtöbb adatot tartalmazót tartja meg
   const by = new Map();
   for (const p of peopleOf(o)) { const k = norm(p.name), q = by.get(k); if (!q || Object.keys(p.days).length >= Object.keys(q.days).length) by.set(k, p); }
@@ -902,6 +906,7 @@ $('impok').onclick = () => {
     if (incomingLeaders) st.leaders = Object.assign({on: false, A: '', B: '', C: '', D: ''}, incomingLeaders);
     if (incomingSkin && SKINS.some(x => x[0] === incomingSkin)) st.skin = incomingSkin;
   }
+  if (incomingView) { st.year = incomingView.year; st.cur = incomingView.cur; }
   $('imp').hidden = true; incoming = []; sync(); save(); renderAll(); flash(n + ' személy betöltve');
 };
 $('impno').onclick = () => { $('imp').hidden = true; incoming = []; };

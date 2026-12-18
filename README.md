@@ -174,6 +174,7 @@ Az [excel/Berkalkulator.xlsx](https://github.com/pbalee/salary-calculator/raw/ma
 
 | Verzió | Változás |
 |---|---|
+| 1.0.29 | A mentésfájl az évet is tárolja (betöltés után ugyanazt az évet mutatja, a szabadságkerettel együtt); ha egy évre nincs megadva szabadságkeret, az előző évit viszi tovább |
 | 1.0.28 | Távolléti díj automatikusan, havonta (2026-os bérlapokkal forintra ellenőrizve); a korábban beírt fix érték törlődik |
 | 1.0.27 | December 24. ünnepnap (2026-tól); besorolási bér alapból rejtve a beállításokban is; PDF: háttérszín nyomtatása kapcsolható |
 | 1.0.25 | Leírások és súgószövegek frissítése |
