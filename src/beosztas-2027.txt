@@ -1,0 +1,73 @@
+     P Szo V H K Sze Cs P Szo V H K Sze Cs P Szo V H K Sze Cs P Szo V H K Sze Cs P Szo V
+Jan  1  2  3  4  5  6 7 8  9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31
+ A   O  O   O É  É  O O É  É   É O  O  É  É  O  O  O  N  N  O  O  N  N  N  O  O  N  N  O  O  O 168    0
+ B   É  É   É O  O  É É O  O   O N  N  O  O  N  N  N  O  O  N  N  O  O  O  É  É  O  O  É  É  É 204   36
+ C   O  O   O N  N  O O N  N   N O  O  N  N  O  O  O  É  É  O  O  É  É  É  O  O  É  É  O  O  O 168    0
+ D   N  N   N O  O  N N O  O   O É  É  O  O  É  É  É  O  O  É  É  O  O  O  N  N  O  O  N  N  N 204   36
+     H K Sze Cs P Szo V H K Sze Cs P Szo V H K Sze Cs P Szo V H K Sze Cs P Szo V
+Feb 1   2  3  4  5  6 7 8  9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28
+ A É    É   O O  É  É É O  O   É É  O  O  O  N  N  O  O  N  N  N  O  O  N  N  O  O  O          168   8
+ B   O  O   É É  O  O O N  N   O O  N  N  N  O  O  N  N  O  O  O  É  É  O  O  É  É  É          168   8
+ C   N  N   O O  N  N N O  O   N N  O  O  O  É  É  O  O  É  É  É  O  O  É  É  O  O  O          168   8
+ D   O  O   N N  O  O O É  É   O O  É  É  É  O  O  É  É  O  O  O  N  N  O  O  N  N  N          168   8
+     H K Sze Cs P Szo V H K Sze Cs P Szo V H K Sze Cs P Szo V H K Sze Cs P Szo V H K Sze
+Márc 1  2  3  4  5  6 7 8  9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31            Szep
+ A É    É   O O  É  É É O  O   É É  O  O  O  N  N  O  O  N  N  N  O  O  N  N  O  O  O  É  É  O 192   16
+ B   O  O   É É  O  O O N  N   O O  N  N  N  O  O  N  N  O  O  O  É  É  O  O  É  É  É  O  O  É 180    4
+ C   N  N   O O  N  N N O  O   N N  O  O  O  É  É  O  O  É  É  É  O  O  É  É  O  O  O  N  N  O 192   16
+ D   O  O   N N  O  O O É  É   O O  É  É  É  O  O  É  É  O  O  O  N  N  O  O  N  N  N  O  O  N 180    4
+    Cs P Szo V H K Sze Cs P Szo V H K Sze Cs P Szo V H K Sze Cs P Szo V H K Sze Cs P
+Ápr 1   2  3  4  5  6 7 8  9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30
+ A O    É   É É  O  O É É  O   O O  N  N  O  O  N  N  N  O  O  N  N  O  O  O  É  É  O  O  É    180   20
+ B   É  O   O O  N  N O O  N   N N  O  O  N  N  O  O  O  É  É  O  O  É  É  É  O  O  É  É  O    180   20
+ C   O  N   N N  O  O N N  O   O O  É  É  O  O  É  É  É  O  O  É  É  O  O  O  N  N  O  O  N    180   20
+ D   N  O   O O  É  É O O  É   É É  O  O  É  É  O  O  O  N  N  O  O  N  N  N  O  O  N  N  O    180   20
+    Szo V H K Sze Cs P Szo V H K Sze Cs P Szo V H K Sze Cs P Szo V H K Sze Cs P Szo V H
+Máj 1   2  3  4  5  6 7 8  9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31
+ A É    É   O O  É  É O O  O   N N  O  O  N  N  N  O  O  N  N  O  O  O  É  É  O  O  É  É  É  O 192   40
+ B   O  O   N N  O  O N N  N   O O  N  N  O  O  O  É  É  O  O  É  É  É  O  O  É  É  O  O  O  N 180   28
+ C   N  N   O O  N  N O O  O   É É  O  O  É  É  É  O  O  É  É  O  O  O  N  N  O  O  N  N  N  O 192   40
+ D   O  O   É É  O  O É É  É   O O  É  É  O  O  O  N  N  O  O  N  N  N  O  O  N  N  O  O  O  É 180   28
+     K Sze Cs P Szo V H K Sze Cs P Szo V H K Sze Cs P Szo V H K Sze Cs P Szo V H K Sze
+Jún 1   2  3  4  5  6 7 8  9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30
+ A O    É   É O  O  O N N  O   O N  N  N  O  O  N  N  O  O  O  É  É  O  O  É  É  É  O  O  É    180   4
+ B   N  O   O N  N  N O O  N   N O  O  O  É  É  O  O  É  É  É  O  O  É  É  O  O  O  N  N  O    180   4
+ C   O  N   N O  O  O É É  O   O É  É  É  O  O  É  É  O  O  O  N  N  O  O  N  N  N  O  O  N    180   4
+ D   É  O   O É  É  É O O  É   É O  O  O  N  N  O  O  N  N  N  O  O  N  N  O  O  O  É  É  O    180   4
+     Cs P Szo V H K Sze Cs P Szo V H K Sze Cs P Szo V H K Sze Cs P Szo V H K Sze Cs P Szo
+Júl  1  2  3  4  5 6  7 8  9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31
+ A    É  O O  O  N N  O  O  N N  N  O  O  N  N  O  O  O  É  É  O  O  É  É  É  O  O  É  É  O  O 180   -4
+ B    O  N N  N  O O  N  N  O O  O  É  É  O  O  É  É  É  O  O  É  É  O  O  O  N  N  O  O  N  N 192   8
+ C    N  O O  O  É É  O  O  É É  É  O  O  É  É  O  O  O  N  N  O  O  N  N  N  O  O  N  N  O  O 180   -4
+ D    O  É É  É  O O  É  É  O O  O  N  N  O  O  N  N  N  O  O  N  N  O  O  O  É  É  O  O  É  É 192   8
+     V H K Sze Cs P Szo V H K Sze Cs P Szo V H K Sze Cs P Szo V H K Sze Cs P Szo V H K
+Aug 1   2  3  4  5 6  7 8  9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31
+  A O    N N  O  O N  N  N  O O  N  N  O  O  O  É  É  O  O  É  É  É  O  O  É  É  O  O  O  N  N 192   32
+  B   N  O O  N  N O  O  O  É É  O  O  É  É  É  O  O  É  É  O  O  O  N  N  O  O  N  N  N  O  O 180   20
+  C   O  É É  O  O É  É  É  O O  É  É  O  O  O  N  N  O  O  N  N  N  O  O  N  N  O  O  O  É  É 192   32
+  D   É  O O  É  É O  O  O  N N  O  O  N  N  N  O  O  N  N  O  O  O  É  É  O  O  É  É  É  O  O 180   20
+    Sze Cs P Szo V H K Sze Cs P Szo V H K Sze Cs P Szo V H K Sze Cs P Szo V H K Sze Cs
+Szep 1  2  3  4  5 6  7 8  9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30
+  A O    O N  N  N O  O  N  N O  O  O  É  É  O  O  É  É  É  O  O  É  É  O  O  O  N  N  O  O    168   -8
+  B   N  N O  O  O É  É  O  O É  É  É  O  O  É  É  O  O  O  N  N  O  O  N  N  N  O  O  N  N    192   16
+  C   O  O É  É  É O  O  É  É O  O  O  N  N  O  O  N  N  N  O  O  N  N  O  O  O  É  É  O  O    168   -8
+  D   É  É O  O  O N  N  O  O N  N  N  O  O  N  N  O  O  O  É  É  O  O  É  É  É  O  O  É  É    192   16
+     P Szo V H K Sze Cs P Szo V H K Sze Cs P Szo V H K Sze Cs P Szo V H K Sze Cs P Szo V
+ Okt 1  2  3  4  5 6  7 8  9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31
+  A N    N N  O  O N  N  O  O O  É  É  O  O  É  É  É  O  O  É  É  O  O  O  N  N  O  O  N  N  N 204   36
+  B   O  O O  É  É O  O  É  É É  O  O  É  É  O  O  O  N  N  O  O  N  N  N  O  O  N  N  O  O  O 168    0
+  C   É  É É  O  O É  É  O  O O  N  N  O  O  N  N  N  O  O  N  N  O  O  O  É  É  O  O  É  É  É 204   36
+  D   O  O O  N  N O  O  N  N N  O  O  N  N  O  O  O  É  É  O  O  É  É  É  O  O  É  É  O  O  O 168    0
+     H K Sze Cs P Szo V H K Sze Cs P Szo V H K Sze Cs P Szo V H K Sze Cs P Szo V H K
+Nov 1   2  3  4  5 6  7 8  9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30
+  A O    O N  N  O O  O  É  É O  O  É  É  É  O  O  É  É  O  O  O  N  N  O  O  N  N  N  O  O    168    0
+  B   É  É O  O  É É  É  O  O É  É  O  O  O  N  N  O  O  N  N  N  O  O  N  N  O  O  O  É  É    192   24
+  C   O  O É  É  O O  O  N  N O  O  N  N  N  O  O  N  N  O  O  O  É  É  O  O  É  É  É  O  O    168    0
+  D   N  N O  O  N N  N  O  O N  N  O  O  O  É  É  O  O  É  É  É  O  O  É  É  O  O  O  N  N    192   24
+    Sze Cs P Szo V H K Sze Cs P Szo V H K Sze Cs P Szo V H K Sze Cs P Szo V H K Sze Cs P
+Dec 1   2  3  4  5 6  7 8  9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31
+  A N    N O  O  O É  É  O  O É  É  É  O  O  É  É  O  O  O  N  N  O  O  N  N  N  O  O  N  N  O 192   16
+  B   O  O É  É  É O  O  É  É O  O  O  N  N  O  O  N  N  N  O  O  N  N  O  O  O  É  É  O  O  É 180    4
+  C   É  É O  O  O N  N  O  O N  N  N  O  O  N  N  O  O  O  É  É  O  O  É  É  É  O  O  É  É  O 192   16
+  D   O  O N  N  N O  O  N  N O  O  O  É  É  O  O  É  É  É  O  O  É  É  O  O  O  N  N  O  O  N 180    4
+
