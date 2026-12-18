@@ -174,6 +174,7 @@ Az [excel/Berkalkulator.xlsx](https://github.com/pbalee/salary-calculator/raw/ma
 
 | Verzió | Változás |
 |---|---|
+| 1.0.30 | Távolléti díj pontosítása: az osztó a ledolgozott napok beosztás szerinti órái (2026. máj.–nov. jelenléti ívekkel ellenőrizve) |
 | 1.0.29 | A mentésfájl az évet is tárolja (betöltés után ugyanazt az évet mutatja, a szabadságkerettel együtt); ha egy évre nincs megadva szabadságkeret, az előző évit viszi tovább |
 | 1.0.28 | Távolléti díj automatikusan, havonta (2026-os bérlapokkal forintra ellenőrizve); a korábban beírt fix érték törlődik |
 | 1.0.27 | December 24. ünnepnap (2026-tól); besorolási bér alapból rejtve a beállításokban is; PDF: háttérszín nyomtatása kapcsolható |
@@ -204,7 +205,7 @@ Valódi bérlapokból visszafejtve:
 - **Túlóra pihenőnapon:** alapbér + 100% pótlék. **Túlóra a műszak előtt vagy után:** alapbér + 50%.
 - **Ünnepnapi munka:** 100% pótlék az ünnepnapra eső órákra.
 - **Fizetett szabadság:** óra × távolléti díj. **Betegszabadság:** a távolléti díj 70%-a.
-- **Távolléti díj (Ft/óra):** besorolási bér ÷ a hónap ledolgozandó órái + pótlékátlag. A pótlékátlag: az előző 6 hónap délutáni, éjszakai és folytonos pótléka ÷ az alatt ledolgozott rendes órák (túlóra, szabadság nélkül). Az ünnepi és a túlóra-pótlék nem számít bele. 2026. júl., aug. és nov. bérlapon forintra egyezik. Az Excelben január–júniusnál az előző év helyett ugyanennek az évnek a második félévét veszi.
+- **Távolléti díj (Ft/óra):** besorolási bér ÷ a hónap ledolgozandó órái + pótlékátlag. A pótlékátlag: az előző 6 hónap délutáni, éjszakai és folytonos pótléka ÷ az alatt ledolgozott napok beosztás szerinti órái (12 óra/nap; a túlóra, a szabadság és a „Magán” idő nem csökkenti/növeli). Az ünnepi és a túlóra-pótlék nem számít bele. 2026. júl., aug. és nov. bérlapon forintra egyezik. Az Excelben január–júniusnál az előző év helyett ugyanennek az évnek a második félévét veszi.
 - **Önkéntes nyugdíjpénztár:** a munkáltatói rész (alapból a bér 5%-a) bekerül a bruttóba, nettó része levonásként a pénztárba megy.
 - **Levonások:** TB-járulék 18,5%, SZJA 15%.
   - Az SZJA a családi kedvezménnyel csökkentett alapból számolódik.

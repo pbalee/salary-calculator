@@ -551,11 +551,11 @@ function calcMonth(month, days, set, ext, diffs) {
   r.hours = { H, I, J, K, L, M, N, O, P, Q, R, ko, pora, oraber, td, tdAuto: ext.tdAvg != null ? tdBase + ext.tdAvg : null };
   return r;
 }
-// pótlékátlag (Ft/óra): az előző 6 hónap délutáni + éjszakai + folytonos pótléka ÷ az alatt ledolgozott rendes órák
+// pótlékátlag (Ft/óra): az előző 6 hónap délutáni + éjszakai + folytonos pótléka ÷ az alatt ledolgozott beosztás szerinti órák (12 óra/nap, túlóra és szabadság nélkül)
 // (2026-os bérlapokkal forintra ellenőrizve: júl., aug., nov.)
 function tdAvg(prev) {
   let p = 0, h = 0;
-  for (const r of prev) { p += r.du + r.ej + r.foly; h += r.hours.J; }
+  for (const r of prev) { p += r.du + r.ej + r.foly; h += r.hours.I; }
   return h > 0 ? p / h : 0;
 }
 if (typeof module !== 'undefined') module.exports = { calcMonth, tdAvg, DEF, span, kedvAlap };
