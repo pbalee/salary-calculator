@@ -17,11 +17,19 @@ jobs:
       - uses: gradle/actions/setup-gradle@v5
         with:
           gradle-version: '8.9'
-      - name: Aláíró kulcs (ha van KEYSTORE_B64 titok)
+      - name: Aláíró kulcs (ANDROID_SIGNING – ugyanaz a saját kulcs, mint az Eszterga CNC Editornál)
         env:
+          ANDROID_SIGNING: ${{ secrets.ANDROID_SIGNING }}
           KEYSTORE_B64: ${{ secrets.KEYSTORE_B64 }}
         run: |
-          if [ -n "$KEYSTORE_B64" ]; then
+          if [ -n "$ANDROID_SIGNING" ]; then
+            printf '%s' "${ANDROID_SIGNING#*|}" | base64 -d > "$RUNNER_TEMP/sajat.p12"
+            echo "::add-mask::${ANDROID_SIGNING%%|*}"
+            echo "KS_FILE=$RUNNER_TEMP/sajat.p12" >> "$GITHUB_ENV"
+            echo "KS_PASSWORD=${ANDROID_SIGNING%%|*}" >> "$GITHUB_ENV"
+            echo "KS_ALIAS=eszterga" >> "$GITHUB_ENV"
+            echo "Saját aláíró kulccsal fordul."
+          elif [ -n "$KEYSTORE_B64" ]; then
             echo "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/release.jks"
             echo "KS_FILE=$RUNNER_TEMP/release.jks" >> "$GITHUB_ENV"
           else
@@ -30,9 +38,9 @@ jobs:
       - name: Verziószám a felületbe
         run: sed -i "s/__APPVER__/1.0.${{ github.run_number }}/g" app/src/main/assets/index.html
       - name: Fordítás
-        env:
-          KS_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
-        run: gradle assembleRelease --no-daemon
+        run: |
+          [ -z "$KS_PASSWORD" ] && export KS_PASSWORD="${{ secrets.KEYSTORE_PASSWORD }}"
+          gradle assembleRelease --no-daemon
       - run: mkdir out && cp app/build/outputs/apk/release/app-release.apk out/Berkalkulator-2027.apk
       - uses: actions/upload-artifact@v5
         with:

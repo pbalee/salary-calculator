@@ -15,8 +15,9 @@ android {
         if (ksFile) {
             release {
                 storeFile file(ksFile)
+                if (ksFile.endsWith('.p12')) storeType 'pkcs12'
                 storePassword System.getenv('KS_PASSWORD')
-                keyAlias 'berkalk'
+                keyAlias System.getenv('KS_ALIAS') ?: 'berkalk'
                 keyPassword System.getenv('KS_PASSWORD')
             }
         }
