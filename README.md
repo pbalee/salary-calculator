@@ -174,7 +174,7 @@ Az [excel/Berkalkulator.xlsx](https://github.com/pbalee/salary-calculator/raw/ma
 
 | Verzió | Változás |
 |---|---|
-| 1.0.26 | December 24. ünnepnap (2026-tól); besorolási bér alapból rejtve a beállításokban is; PDF: háttérszín nyomtatása kapcsolható |
+| 1.0.27 | December 24. ünnepnap (2026-tól); besorolási bér alapból rejtve a beállításokban is; PDF: háttérszín nyomtatása kapcsolható |
 | 1.0.25 | Leírások és súgószövegek frissítése |
 | 1.0.24 | PDF: évszám csak évváltáskor; 11 új téma (Ubuntu Yaru, Solarized, Tokyo Night, One Dark, Monokai, Rosé Pine, Everforest, Kanagawa, Synthwave, Papír) |
 | 1.0.23 | PDF: választható elemek, fekvő tájolás |
