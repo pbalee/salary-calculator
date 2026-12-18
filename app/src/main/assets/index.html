@@ -185,7 +185,7 @@ button,input,select{font:inherit;color:inherit}button{cursor:pointer;border:0;ba
 </section>
 <details class="card" id="bd"><summary>Részletek (bérlap szerint)</summary><div class="rows" id="rows"></div></details>
 <details class="card"><summary>Ehavi egyedi adatok</summary><div class="rows">
-  <div class="fld"><label for="m-td">Távolléti díj ebben a hónapban (Ft/óra)</label><input id="m-td" inputmode="decimal" data-m="td"><small>Üresen: a beállításokban megadott érték. A szabadság és betegség díja ettől függ.</small></div>
+  <div class="fld"><label for="m-td">Távolléti díj ebben a hónapban (Ft/óra)</label><input id="m-td" inputmode="decimal" data-m="td"><small id="tdhint">Üresen: automatikus. A szabadság és betegség díja ettől függ.</small></div>
   <div class="fld"><label for="m-egyb">Egyéb bruttó juttatás (Ft)</label><input id="m-egyb" inputmode="numeric" data-m="egyb" placeholder="0"></div>
   <div class="fld"><label for="m-egyl">Egyéb levonás, pl. tagdíj (Ft)</label><input id="m-egyl" inputmode="numeric" data-m="egyl" placeholder="0"></div>
   <div class="fld"><label for="m-alap">Besorolási bér ebben a hónapban, ha eltér (Ft)</label><input id="m-alap" inputmode="numeric" data-m="alap" class="secret"><small>Pl. béremelés előtti hónapokhoz.</small></div>
@@ -282,7 +282,7 @@ input.secret.hide{-webkit-text-security:disc;text-security:disc;letter-spacing:.
     <div class="fld"><label for="s-name">Név</label><input id="s-name" data-k="name" autocomplete="name" placeholder="Neved (nem kötelező)"></div>
     <div class="fld"><label>Műszak</label><div class="seg" id="shiftseg"><button data-sh="A">A</button><button data-sh="B">B</button><button data-sh="C">C</button><button data-sh="D">D</button></div></div>
     <div class="fld"><div class="lrow"><label for="s-alap">Besorolási bér (Ft/hó)</label><button class="eye inl" data-eye aria-pressed="false">Mutasd</button></div><input id="s-alap" data-k="alap" inputmode="numeric" class="secret"></div>
-    <div class="fld"><label for="s-td">Távolléti díj óradíja (Ft/óra)</label><input id="s-td" data-k="td" inputmode="decimal"><small>Bérlapról: fizetett szabadság összege ÷ órái.</small></div>
+    <div class="fld"><label for="s-td">Távolléti díj óradíja – kézi (Ft/óra)</label><input id="s-td" data-k="td" inputmode="decimal" placeholder="automatikus" class="secret"><small>Hagyd üresen: havonta magától számolja (besorolási bér ÷ a hónap ledolgozandó órái + az előző 6 hónap délutáni, éjszakai és folytonos pótléka ÷ az alatt ledolgozott órák). Csak akkor írj ide, ha egész évre fix értéket akarsz.</small></div>
     <div class="fld"><label>Gyermekek száma (családi kedvezmény)</label><div class="seg kids" id="kidseg"><button data-kid="0">0</button><button data-kid="1">1</button><button data-kid="2">2</button><button data-kid="3">3</button><button data-kid="4">4</button><button data-kid="5">5</button></div><small id="kedvinfo"></small></div>
     <div class="fld"><label for="s-kedv">Egyéni kedvezmény összeg (Ft/hó), ha eltér</label><input id="s-kedv" data-k="kedv" inputmode="numeric" placeholder="automatikus a gyerekszámból"><small>Csak ha megosztjátok a házastárssal, vagy a bérlapodon más szerepel („Érvényesített családi adókedvezmény”).</small></div>
     <div class="fld"><label for="s-nyp">Önkéntes nyugdíjpénztár, munkáltatói (%)</label><input id="s-nyp" data-k="nyp" inputmode="decimal"><small>0, ha nem vagy pénztártag.</small></div>
@@ -467,7 +467,7 @@ const r2 = x => Math.round(Number((x * 100).toPrecision(12))) / 100;
 const q4 = x => Math.round(x * 4) / 4;
 const KB = [0, 133330, 266660, 440000]; // családi kedvezmény / gyermek, 2026–2027
 const kedvAlap = s => { const k = Math.max(0, Math.floor(+s.kids || 0)); return +s.kedv > 0 ? +s.kedv : k * KB[Math.min(k, 3)]; };
-const DEF = { name: '', shift: 'D', alap: 500000, td: 3925, kids: 0, kedv: '', nyp: 5, du: 26, ej: 49, foly: 12, tulPih: 100, tul: 50, unnep: 100, beteg: 70, tb: 18.5, szja: 15, oszto: 174,
+const DEF = { name: '', shift: 'D', alap: 500000, td: '', kids: 0, kedv: '', nyp: 5, du: 26, ej: 49, foly: 12, tulPih: 100, tul: 50, unnep: 100, beteg: 70, tb: 18.5, szja: 15, oszto: 174,
   szpPct: 3.25, hmj: 150000, keretSz: 150,
   pay: { jut: [0, 12, 0, 12, 0, 0, 12, 0, 0, 12, 0, 0], keret: [0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1], szp: [0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0], hmj: [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] } };
 
@@ -512,7 +512,9 @@ function calcMonth(month, days, set, ext, diffs) {
   }
   const Q = J + M, s = set, p = v => (+v || 0) / 100, a = +s.alap || 0;
   const pora = rnd(a / s.oszto), oraber = H > 0 ? rnd(a / H) : 0;
-  const td = +ext.td || +s.td || 0;
+  // távolléti díj: kézi érték, vagy automatikusan: besorolási bér / havi ledolgozandó óra + előző 6 hónap pótlékátlaga
+  const tdBase = H > 0 ? a / H : a / s.oszto;
+  const td = +ext.td || +s.td || (ext.tdAvg != null ? tdBase + ext.tdAvg : 0);
   const mi = month - 1;
   const r = {};
   r.alap = H > 0 ? rnd(a * I / H) : 0;
@@ -546,10 +548,17 @@ function calcMonth(month, days, set, ext, diffs) {
   r.egyl = +ext.egyl || 0;
   r.levon = r.tbr + r.tbnr - r.jk + r.szja + r.nypnet + r.egyl;
   r.utal = r.brutto - r.levon;
-  r.hours = { H, I, J, K, L, M, N, O, P, Q, R, ko, pora, oraber, td };
+  r.hours = { H, I, J, K, L, M, N, O, P, Q, R, ko, pora, oraber, td, tdAuto: ext.tdAvg != null ? tdBase + ext.tdAvg : null };
   return r;
 }
-if (typeof module !== 'undefined') module.exports = { calcMonth, DEF, span, kedvAlap };
+// pótlékátlag (Ft/óra): az előző 6 hónap délutáni + éjszakai + folytonos pótléka ÷ az alatt ledolgozott rendes órák
+// (2026-os bérlapokkal forintra ellenőrizve: júl., aug., nov.)
+function tdAvg(prev) {
+  let p = 0, h = 0;
+  for (const r of prev) { p += r.du + r.ej + r.foly; h += r.hours.J; }
+  return h > 0 ? p / h : 0;
+}
+if (typeof module !== 'undefined') module.exports = { calcMonth, tdAvg, DEF, span, kedvAlap };
 </script>
 <script>
 {
@@ -597,6 +606,7 @@ function normSet(o) {
   const s = Object.assign(clone(DEF), o || {});
   s.pay = Object.assign(clone(DEF.pay), (o || {}).pay || {});
   if (o && o.kids === undefined) { const k = +o.kedv || 0; const m = {133330: 1, 533320: 2, 1320000: 3}[k]; if (m) { s.kids = m; s.kedv = ''; } }
+  if (!(o && o.tdAuto)) s.td = ''; s.tdAuto = 1; // 1.0.28: a távolléti díj automatikus lett
   delete s.name; delete s.skin;
   return s;
 }
@@ -667,7 +677,12 @@ function szab(y = st.year) {
 }
 const nap = h => (+(h / 8).toFixed(2)).toLocaleString('hu-HU');
 function szText(z) { return `<span>Szabadság ${st.year}:</span> <b>${(+z.left.toFixed(2)).toLocaleString('hu-HU')} óra (${nap(z.left)} nap)</b> <span>vehető még ki</span> <small>· keret ${z.total} óra (${nap(z.total)} nap), felhasználva/beírva ${z.used} óra (${nap(z.used)} nap)</small>`; }
-function calc(m, y = st.year) { const mo = ME.months[mkey(m, y)] || {}; const set = +mo.alap > 0 ? Object.assign({}, ME.set, {alap: +mo.alap}) : ME.set; return calcMonth(m, monthDays(m, y), set, {td: mo.td, egyb: mo.egyb, egyl: mo.egyl, keretora: mo.ko === undefined || mo.ko === '' ? null : +mo.ko}, (DATA.D[y] || {})[ME.set.shift] || ZERO12); }
+function calc(m, y = st.year, raw) {
+  const mo = ME.months[mkey(m, y)] || {}; const set = +mo.alap > 0 ? Object.assign({}, ME.set, {alap: +mo.alap}) : ME.set;
+  let avg = null;
+  if (!raw) { const prev = []; for (let k = 1; k <= 6; k++) { let mm = m - k, yy = y; if (mm < 1) { mm += 12; yy--; } prev.push(calc(mm, yy, true)); } avg = tdAvg(prev); }
+  return calcMonth(m, monthDays(m, y), set, {td: mo.td, tdAvg: avg, egyb: mo.egyb, egyl: mo.egyl, keretora: mo.ko === undefined || mo.ko === '' ? null : +mo.ko}, (DATA.D[y] || {})[ME.set.shift] || ZERO12);
+}
 
 function renderMonth() {
   const m = st.cur, r = calc(m), h = r.hours;
@@ -691,14 +706,14 @@ function renderMonth() {
   const items = [['Havibéres alapbér', r.alap], ['Fizetett szabadság', r.szab], ['Betegszabadság', r.beteg], ['Rendkívüli munkavégzés alapbér', r.rendk], ['Túlóra pótlék pihenőnapon', r.tulpih], ['Túlóra pótlék munkanapon', r.tul], ['Délutáni pótlék (' + r2(h.O) + ' ó)', r.du], ['Éjszakai pótlék (' + r2(h.P) + ' ó)', r.ej], ['Folytonos pótlék (' + r2(h.Q) + ' ó)', r.foly], ['Ünnepnapi pótlék (' + r2(h.R) + ' ó)', r.unnep], ['Önk. nyugdíjpénztár (munkáltatói)', r.nyp], ['Teljesítménybér', r.jut], ['Kereten felüli túlóra (' + h.ko + ' ó)', r.keret], ['Szabadságpénz', r.szp], ['Hiányzásmentes jutalom', r.hmj], ['Egyéb bruttó', r.egyb]].filter(x => x[1]);
   $('rows').innerHTML = G('Járandóságok') + items.map(x => R(...x)).join('') + R('Bruttó összesen', r.brutto, 't') + G('Levonások') +
     R('TB-járulék 18,5%', r.tbr + r.tbnr, 'neg') + (r.jk ? R('Családi járulékkedvezmény', -r.jk) : '') + R('SZJA előleg', r.szja, 'neg') + R('Nyugdíjpénztár (nettó)', r.nypnet, 'neg') + (r.egyl ? R('Egyéb levonás', r.egyl, 'neg') : '') +
-    R('Levonások összesen', r.levon, 't') + `<div class="row"><span>Ledolgozandó óra / pótlék-órabér</span><span>${h.H} ó · ${ft(h.pora)}</span></div>` + (r.kedvE ? `<div class="row"><span>Érvényesített családi kedvezmény</span><span>${ft(r.kedvE)}</span></div>` : '');
+    R('Levonások összesen', r.levon, 't') + `<div class="row"><span>Ledolgozandó óra / pótlék-órabér</span><span>${h.H} ó · ${ft(h.pora)}</span></div>` + `<div class="row"><span>Távolléti díj${+(ME.months[mkey(m)] || {}).td > 0 || +ME.set.td > 0 ? ' (kézi)' : ''}</span><span>${show ? h.td.toLocaleString('hu-HU', {minimumFractionDigits: 2, maximumFractionDigits: 2}) : MASK}\u00a0Ft/ó</span></div>` + (r.kedvE ? `<div class="row"><span>Érvényesített családi kedvezmény</span><span>${ft(r.kedvE)}</span></div>` : '');
   const mo = ME.months[mkey(m)] || {};
   $('m-alap').placeholder = show ? String(ME.set.alap) : '•••••';
   $('kohint').textContent = !DATA.D[st.year] ? 'Erre az évre nincs keret-adat a beosztásban: ha van kifizetés, írd be az órákat (márc./jún./szept./dec. bérlap).' : 'Üresen: a beosztásból becsült érték (' + h.ko + ' óra).';
   $('yrlbl').textContent = st.year;
   const z = szab(); const si = $('szinfo'); si.hidden = !z.total; if (z.total) { si.innerHTML = szText(z); si.classList.toggle('neg', z.left < 0); }
   for (const e of document.querySelectorAll('[data-m]')) { if (document.activeElement !== e) e.value = mo[e.dataset.m] ?? ''; }
-  $('m-td').placeholder = String(ME.set.td);
+  $('m-td').placeholder = show ? (+ME.set.td > 0 ? String(ME.set.td) : 'automatikus: ' + h.td.toFixed(2).replace('.', ',')) : (+ME.set.td > 0 ? '•••••' : 'automatikus');
   $('who').innerHTML = esc(ME.name) + '<br><strong>' + ME.set.shift + '</strong> műszak';
   $('pprev').hidden = $('pnext').hidden = st.people.length < 2;
   $('ytitle').textContent = st.year + ' egész évben';

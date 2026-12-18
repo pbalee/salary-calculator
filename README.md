@@ -54,7 +54,7 @@ A **Beállítás** fülön:
 1. **Név** – így jelenik meg a fejlécben és a PDF-en.
 2. **Műszak** – A, B, C vagy D.
 3. **Besorolási bér** – a bérlapon: „Besorolási bér/Havi”. (A kiinduló 500 000 Ft csak minta, írd át.)
-4. **Távolléti díj óradíja** – a bérlapon: a fizetett szabadság összege osztva az óráival. Ettől függ a szabadság és a betegszabadság díja.
+4. **Távolléti díj óradíja** – nem kell beírni, havonta magától számolja (lásd lent). Csak akkor töltsd ki, ha egész évre fix értéket akarsz. Ettől függ a szabadság és a betegszabadság díja.
 5. **Gyermekek száma** – ebből számolja a családi kedvezményt. Ha megosztod a házastárssal, vagy a bérlapodon más összeg szerepel, az egyéni összeget írd be.
 6. **Szabadság** – az éves keret órában. A bérlapon: „Évi szabadság … nap / … óra”.
 7. Ha szeretnéd: **Vezető beállítók** nevei és a **Megjelenés** (téma).
@@ -163,7 +163,7 @@ Bérrel kapcsolatos adat van benne, ezért csak megbízható helyre másold.
 
 Az [excel/Berkalkulator.xlsx](https://github.com/pbalee/salary-calculator/raw/main/excel/Berkalkulator.xlsx) ugyanazzal a számítással dolgozik, mint az alkalmazás (az „Útmutató” lapon látszik, melyik verzióval), de **egy személyre**: mindenki a saját példányát vezeti.
 
-- A **Beállítások** lapon a sárga cellák: ÉV, műszak, besorolási bér, távolléti díj, gyermekek száma, éves szabadság.
+- A **Beállítások** lapon a sárga cellák: ÉV, műszak, besorolási bér, gyermekek száma, éves szabadság. A távolléti díjat üresen hagyhatod – magától számolja.
 - Havonta egy lap (01 Január … 12 December): a beosztás magától kitöltődik, a **Módosítás** oszlopba írhatod a kódot (N, É, O, SZ, B, TN, TÉ), mellé a nem 12 órás napot és a túlórát.
 - A jobb oldali dobozban a bérlap szerinti tételek és a várható utalás; az **Éves összesítő** lapon az év és a szabadság-keret.
 - **Minden évhez külön fájlt** használj (Mentés másként, pl. Berkalkulator_2028.xlsx), és abban írd át az évet.
@@ -174,6 +174,7 @@ Az [excel/Berkalkulator.xlsx](https://github.com/pbalee/salary-calculator/raw/ma
 
 | Verzió | Változás |
 |---|---|
+| 1.0.28 | Távolléti díj automatikusan, havonta (2026-os bérlapokkal forintra ellenőrizve); a korábban beírt fix érték törlődik |
 | 1.0.27 | December 24. ünnepnap (2026-tól); besorolási bér alapból rejtve a beállításokban is; PDF: háttérszín nyomtatása kapcsolható |
 | 1.0.25 | Leírások és súgószövegek frissítése |
 | 1.0.24 | PDF: évszám csak évváltáskor; 11 új téma (Ubuntu Yaru, Solarized, Tokyo Night, One Dark, Monokai, Rosé Pine, Everforest, Kanagawa, Synthwave, Papír) |
@@ -202,6 +203,7 @@ Valódi bérlapokból visszafejtve:
 - **Túlóra pihenőnapon:** alapbér + 100% pótlék. **Túlóra a műszak előtt vagy után:** alapbér + 50%.
 - **Ünnepnapi munka:** 100% pótlék az ünnepnapra eső órákra.
 - **Fizetett szabadság:** óra × távolléti díj. **Betegszabadság:** a távolléti díj 70%-a.
+- **Távolléti díj (Ft/óra):** besorolási bér ÷ a hónap ledolgozandó órái + pótlékátlag. A pótlékátlag: az előző 6 hónap délutáni, éjszakai és folytonos pótléka ÷ az alatt ledolgozott rendes órák (túlóra, szabadság nélkül). Az ünnepi és a túlóra-pótlék nem számít bele. 2026. júl., aug. és nov. bérlapon forintra egyezik. Az Excelben január–júniusnál az előző év helyett ugyanennek az évnek a második félévét veszi.
 - **Önkéntes nyugdíjpénztár:** a munkáltatói rész (alapból a bér 5%-a) bekerül a bruttóba, nettó része levonásként a pénztárba megy.
 - **Levonások:** TB-járulék 18,5%, SZJA 15%.
   - Az SZJA a családi kedvezménnyel csökkentett alapból számolódik.
